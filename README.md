@@ -1,6 +1,6 @@
 # Chalet del Benessere
 
-Proposta visuale per il restyling del [sito attuale](https://chaletdelbenessere.com/) a Roma EUR. La demo riprende la gerarchia e i percorsi delle 21 pagine del menu, con testi e listini sintetizzati per la presentazione.
+Proposta visuale per il restyling del [sito attuale](https://chaletdelbenessere.com/) a Roma EUR. La [demo pubblica](https://01121987r-beep.github.io/chalet-del-benessere-demo/) riprende la gerarchia e i percorsi delle 21 pagine del menu, con testi e listini sintetizzati per la presentazione.
 
 ## Aprire la demo
 
@@ -17,6 +17,12 @@ La richiesta di disponibilità mostra un riepilogo sul dispositivo. Non trasmett
 - [Pacchetti](index.html#pacchetti) raggruppa le dieci pagine del listino per occasione. Restano distinti i due pacchetti per bambini. L’intrattenimento ha tre pagine per fasce d’età e i servizi includono il [catering](servizi/catering.html).
 - Le immagini dei pacchetti cambiano quando si apre una voce. La sezione Servizi mostra un’anteprima fotografica al passaggio del mouse o con il focus da tastiera. Con un tocco si apre direttamente la pagina del servizio.
 - Da ciascun pacchetto o sala il pulsante principale conserva la scelta in [Prenota online](prenota-on-line.html) tramite un codice non personale. [Dove siamo](dove-siamo.html) e [Contatti](contatti.html) completano il percorso.
+
+## Caricamento su smartphone e tablet
+
+Le foto in `assets/images/mobile/` sono varianti AVIF leggere. I tag `picture` mantengono le versioni WebP per i browser che ne hanno bisogno. La galleria carica la foto grande quando si apre l’ingrandimento. Il logo ha una variante WebP da 100 pixel di larghezza.
+
+La home dà priorità alla foto iniziale e prepara la successiva poco prima della dissolvenza. Quando il browser segnala il risparmio dati evita il precaricamento delle scene successive. Su schermi fino a 1024 pixel il pulsante fluttuante si nasconde mentre è visibile il modulo di disponibilità. WhatsApp resta raggiungibile dalla testata.
 
 ## Riproduzione in WordPress
 

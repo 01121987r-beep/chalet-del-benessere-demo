@@ -86,8 +86,11 @@ function setupHero(hero) {
   const status = controls.querySelector('.sr');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const interval = 8000;
+  const photos = scenes.map(scene => scene.querySelector('.scene-visual img'));
   let index = 0;
   let timer;
+  let warmup;
+  let request = 0;
   let visible = true;
   let pointing = false;
   let touching = false;
@@ -98,7 +101,7 @@ function setupHero(hero) {
     dot.setAttribute('aria-current', String(i === index));
     dot.addEventListener('click', () => {
       if (i !== index) move(i - index);
-      else schedule();
+      else { request++; schedule(); }
     });
     controls.append(dot);
     return dot;
@@ -107,16 +110,37 @@ function setupHero(hero) {
 
   function schedule() {
     clearTimeout(timer);
+    clearTimeout(warmup);
     const hold = reduce.matches || !visible || document.hidden || touching || pointing ||
       menuOpen() || scenes[index].contains(document.activeElement) || controls.querySelector(':focus-visible');
     hero.classList.toggle('hold', hold);
-    if (!hold) timer = setTimeout(() => move(1, false), interval);
+    if (hold) return;
+    // Durante il primo caricamento la banda resta disponibile per la scena visibile.
+    if (!navigator.connection?.saveData) {
+      warmup = setTimeout(() => {
+        photos[(index + 1) % scenes.length].loading = 'eager';
+      }, interval - 3200);
+    }
+    timer = setTimeout(() => move(1, false), interval);
   }
 
-  function move(step, manual = true) {
+  async function move(step, manual = true) {
+    const token = ++request;
+    const target = (index + step + scenes.length) % scenes.length;
+    const photo = photos[target];
+    clearTimeout(timer);
+    clearTimeout(warmup);
+    photo.loading = 'eager';
+    photo.fetchPriority = 'high';
+    try { await photo.decode(); } catch { /* La risorsa può cambiare durante la rotazione del telefono. */ }
+    if (token !== request) return;
+    if (!photo.naturalWidth || (!manual && hero.classList.contains('hold'))) {
+      schedule();
+      return;
+    }
     const old = scenes[index];
     const focusedLink = [...old.querySelectorAll('a')].indexOf(document.activeElement);
-    index = (index + step + scenes.length) % scenes.length;
+    index = target;
     hero.classList.add('moved');
     scenes.forEach((scene, i) => {
       scene.classList.toggle('leaving', scene === old);
@@ -169,12 +193,18 @@ function photoPreview(frame) {
   return source => {
     const key = source.dataset.img;
     const photo = frame.lastElementChild;
-    if (photo.classList.contains(key)) {
+    if (photo.querySelector('img').classList.contains(key)) {
       pending = null;
       return;
     }
     if (pending?.classList.contains(key)) return;
+    const picture = document.createElement('picture');
+    const small = document.createElement('source');
+    small.type = 'image/avif';
+    small.media = '(max-width: 1024px)';
+    small.srcset = 'assets/images/mobile/' + key + '.avif';
     const next = new Image();
+    picture.append(small, next);
     pending = next;
     next.className = 'photo ' + key;
     next.alt = source.dataset.alt || '';
@@ -182,7 +212,7 @@ function photoPreview(frame) {
       if (pending !== next) return;
       pending = null;
       photo.setAttribute('aria-hidden', 'true');
-      frame.replaceChildren(photo, next);
+      frame.replaceChildren(photo, picture);
     };
     next.onerror = () => { if (pending === next) pending = null; };
     next.src = 'assets/images/' + key + '.webp';
@@ -263,6 +293,13 @@ if (gallery) {
 
 const form = document.querySelector('#request');
 if (form) {
+  const chat = document.querySelector('.chat-link');
+  if (chat && 'IntersectionObserver' in window) {
+    const formVisibility = new IntersectionObserver(([entry]) => {
+      chat.classList.toggle('near-form', entry.isIntersecting);
+    });
+    formVisibility.observe(form);
+  }
   const day = form.querySelector('#day');
   const place = form.querySelector('#place');
   const occasion = form.querySelector('#event');
