@@ -1,20 +1,40 @@
 'use strict';
 
+const header = document.querySelector('.header');
 const menu = document.querySelector('#menu');
 const toggle = document.querySelector('.toggle');
 const groups = [...menu.querySelectorAll('details')];
+let wasOpen = false;
+
+function menuOpen() {
+  return toggle.getAttribute('aria-expanded') === 'true' || groups.some(group => group.open);
+}
+
+function syncHeader() {
+  const open = menuOpen();
+  header.classList.toggle('is-solid', window.scrollY > 12 || open);
+  if (wasOpen !== open) {
+    wasOpen = open;
+    header.dispatchEvent(new Event('menuchange'));
+  }
+}
+
+syncHeader();
+window.addEventListener('scroll', syncHeader, {passive: true});
+window.addEventListener('pageshow', syncHeader);
 
 function setMenu(open) {
   toggle.setAttribute('aria-expanded', String(open));
   toggle.setAttribute('aria-label', open ? 'Chiudi menu' : 'Apri menu');
   if (!open) groups.forEach(group => { group.open = false; });
+  syncHeader();
 }
 
 toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
 groups.forEach(group => {
   group.addEventListener('toggle', () => {
-    if (!group.open) return;
-    groups.forEach(other => { if (other !== group) other.open = false; });
+    if (group.open) groups.forEach(other => { if (other !== group) other.open = false; });
+    syncHeader();
   });
 });
 function closeOutside(event) {
@@ -59,42 +79,151 @@ function bindPhotos(container, change) {
   }, {passive: true});
 }
 
-const hero = document.querySelector('.hero');
-if (hero) {
-  const slides = [...hero.querySelectorAll('.slides img')];
+function setupHero(hero) {
+  const scenes = [...hero.querySelectorAll('.scene')];
+  if (scenes.length < 2) return;
+  const controls = hero.querySelector('.hero-dots');
+  const status = controls.querySelector('.sr');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const interval = 8000;
   let index = 0;
-  function paint() {
-    slides.forEach((slide, i) => {
-      slide.classList.toggle('active', index === i);
-      slide.setAttribute('aria-hidden', String(index !== i));
+  let timer;
+  let visible = true;
+  let pointing = false;
+  let touching = false;
+  const dots = scenes.map((scene, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', scene.getAttribute('aria-label'));
+    dot.setAttribute('aria-current', String(i === index));
+    dot.addEventListener('click', () => {
+      if (i !== index) move(i - index);
+      else schedule();
     });
-    hero.querySelector('.current').textContent = String(index + 1).padStart(2, '0');
-    hero.querySelector('.track').style.setProperty('--offset', index * 100 + '%');
-  }
-  paint();
-  bindPhotos(hero, step => {
-    index = (index + step + slides.length) % slides.length;
-    paint();
-    hero.querySelector('.controls .sr').textContent = (index + 1) + ' di ' + slides.length + '. ' + slides[index].alt;
+    controls.append(dot);
+    return dot;
   });
+  controls.hidden = false;
 
-  const print = document.querySelector('.event-print');
-  const snapshot = print.querySelector('img');
+  function schedule() {
+    clearTimeout(timer);
+    const hold = reduce.matches || !visible || document.hidden || touching || pointing ||
+      menuOpen() || scenes[index].contains(document.activeElement) || controls.querySelector(':focus-visible');
+    hero.classList.toggle('hold', hold);
+    if (!hold) timer = setTimeout(() => move(1, false), interval);
+  }
+
+  function move(step, manual = true) {
+    const old = scenes[index];
+    const focusedLink = [...old.querySelectorAll('a')].indexOf(document.activeElement);
+    index = (index + step + scenes.length) % scenes.length;
+    hero.classList.add('moved');
+    scenes.forEach((scene, i) => {
+      scene.classList.toggle('leaving', scene === old);
+      scene.classList.toggle('active', i === index);
+      scene.toggleAttribute('inert', i !== index);
+      scene.setAttribute('aria-hidden', String(i !== index));
+      dots[i].setAttribute('aria-current', String(i === index));
+    });
+    if (manual) {
+      status.textContent = scenes[index].getAttribute('aria-label');
+      if (focusedLink !== -1) {
+        const link = scenes[index].querySelectorAll('a')[focusedLink];
+        (link || dots[index]).focus({preventScroll: true});
+      } else if (controls.contains(document.activeElement)) {
+        dots[index].focus({preventScroll: true});
+      }
+    }
+    schedule();
+  }
+
+  bindPhotos(hero, move);
+  reduce.addEventListener('change', schedule);
+  document.addEventListener('visibilitychange', schedule);
+  header.addEventListener('menuchange', schedule);
+  hero.addEventListener('focusin', schedule);
+  hero.addEventListener('focusout', () => queueMicrotask(schedule));
+  hero.addEventListener('touchstart', () => { touching = true; schedule(); }, {passive: true});
+  for (const type of ['touchend', 'touchcancel']) {
+    hero.addEventListener(type, () => { touching = false; schedule(); }, {passive: true});
+  }
+  hero.querySelectorAll('.actions').forEach(actions => {
+    actions.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') { pointing = true; schedule(); }
+    });
+    actions.addEventListener('pointerleave', () => { pointing = false; schedule(); });
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .25;
+      schedule();
+    }, {threshold: .25});
+    observer.observe(hero);
+  }
+  schedule();
+}
+
+// Mantiene visibile lo scatto corrente finché il successivo non è pronto.
+function photoPreview(frame) {
+  let pending;
+  return source => {
+    const key = source.dataset.img;
+    const photo = frame.lastElementChild;
+    if (photo.classList.contains(key)) {
+      pending = null;
+      return;
+    }
+    if (pending?.classList.contains(key)) return;
+    const next = new Image();
+    pending = next;
+    next.className = 'photo ' + key;
+    next.alt = source.dataset.alt || '';
+    next.onload = () => {
+      if (pending !== next) return;
+      pending = null;
+      photo.setAttribute('aria-hidden', 'true');
+      frame.replaceChildren(photo, next);
+    };
+    next.onerror = () => { if (pending === next) pending = null; };
+    next.src = 'assets/images/' + key + '.webp';
+  };
+}
+
+const hero = document.querySelector('.hero');
+if (hero) setupHero(hero);
+
+const packages = document.querySelector('.packages .feature-photo');
+if (packages) {
+  const previewEvent = photoPreview(packages);
   const eventGroups = [...document.querySelectorAll('.event')];
   eventGroups.forEach(group => {
     group.addEventListener('toggle', () => {
       if (!group.open) return;
       eventGroups.forEach(other => { if (other !== group) other.open = false; });
-      const photo = group.dataset.img;
-      if (snapshot.classList.contains(photo)) return;
-      snapshot.loading = 'eager';
-      snapshot.src = 'assets/images/' + photo + '.webp';
-      snapshot.className = 'photo ' + photo;
-      snapshot.alt = '';
-      print.classList.remove('changed');
-      requestAnimationFrame(() => requestAnimationFrame(() => print.classList.add('changed')));
+      previewEvent(group);
     });
   });
+}
+
+const servicePhoto = document.querySelector('.services .feature-photo');
+if (servicePhoto) {
+  const previewService = photoPreview(servicePhoto);
+  const services = document.querySelector('.service-list');
+  const links = services.querySelectorAll('a[data-img]');
+  const initial = services.querySelector('[data-img="disco"]');
+  const restore = () => previewService(services.querySelector('a:focus-visible, a:hover') || initial);
+  links.forEach(link => {
+    link.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') previewService(link);
+    });
+    link.addEventListener('focus', () => {
+      if (link.matches(':focus-visible')) previewService(link);
+    });
+  });
+  services.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') restore();
+  });
+  services.addEventListener('focusout', () => queueMicrotask(restore));
 }
 
 const gallery = document.querySelector('.gallery');
@@ -178,7 +307,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       observer.unobserve(entry.target);
     }
   }, {rootMargin:'0px 0px 40px'});
-  document.querySelectorAll('.venue-grid a, .services .photo, .triptych, .event-print').forEach(element => {
+  document.querySelectorAll('.venue-grid a, .feature-photo, .triptych').forEach(element => {
     if (element.getBoundingClientRect().top <= innerHeight) return;
     element.classList.add('reveal', 'wait');
     element.addEventListener('focusin', () => element.classList.remove('wait'));
