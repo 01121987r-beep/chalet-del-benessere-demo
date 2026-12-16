@@ -131,6 +131,15 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 3rem) }
   transition: transform .42s var(--ease);
 }
 .btn:focus-visible::before { visibility: hidden }
+.btn:disabled {
+  background: #c3d6c9;
+  color: #385448;
+  cursor: not-allowed;
+  border-radius: var(--corner);
+  transform: none;
+  transition: none;
+}
+.btn:disabled::before { content: none }
 .dark,.top-book { --wash: var(--leaf); background: var(--ink); color: var(--paper) }
 .sun { background: var(--gold); color: #0a3629 }
 .cream { --wash: #ffc9b7; background: var(--paper); color: var(--ink) }
@@ -1091,15 +1100,6 @@ body:has(dialog[open]) { overflow: hidden }
 .booking { align-items: start }
 .booking .lead { margin-bottom: 1.8rem }
 #request { background: var(--mint); padding: clamp(20px,3vw,48px); display: grid; gap: 1.15rem; grid-template-columns: minmax(0,1fr) }
-#request .btn:disabled {
-  background: #c3d6c9;
-  color: #385448;
-  cursor: not-allowed;
-  border-radius: var(--corner);
-  transform: none;
-  transition: none;
-}
-#request .btn:disabled::before { content: none }
 .note { font-size: .92rem }
 .day-hint:empty { display: none }
 .day-hint { color: #812b12; font-weight: 650; margin-top: -.5rem }
@@ -1137,9 +1137,9 @@ body:has(dialog[open]) { overflow: hidden }
   .head-social a:hover { color: #a53414 }
   .over-photo:not(.is-solid) .head-social a:hover { color: var(--gold) }
   .head-social a:hover svg { transform: translateY(-2px) scale(1.12) }
-  .chat-link:hover span { max-width: 8em; margin-inline-start: 18px; opacity: 1; transition-delay: 0s,0s,.07s }
-  .chat-link:hover svg { transform: rotate(-7deg) }
-  .btn:hover { border-radius: var(--corner-alt); transform: translateY(-2px) }
+  .chat-link:not(:disabled):hover span { max-width: 8em; margin-inline-start: 18px; opacity: 1; transition-delay: 0s,0s,.07s }
+  .chat-link:not(:disabled):hover svg { transform: rotate(-7deg) }
+  .btn:not(:disabled):hover { border-radius: var(--corner-alt); transform: translateY(-2px) }
   .btn:hover::before { transform: translate(20%,0) }
   .top-book:hover .calendar { animation: calendar-swing .52s var(--ease) }
   .carousel-dots button[aria-current="false"]:hover::before { transform: scale(1.22); opacity: 1 }
@@ -1157,7 +1157,7 @@ body:has(dialog[open]) { overflow: hidden }
   .shot:hover img { transform: scale(1.055) }
   .venue-grid a:hover img { transform: scale(1.045) }
 }
-body :is(.btn,.filters button,.toggle,.dismiss,main a.more):active {
+body :is(.btn,.filters button,.toggle,.dismiss,main a.more):not(:disabled):active {
   transform: scale(.966);
   transition-duration: 80ms;
 }
