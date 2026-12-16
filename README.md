@@ -12,7 +12,7 @@ La richiesta di disponibilità mostra un riepilogo sul dispositivo. Non trasmett
 
 - La testata resta fissa. È trasparente all’inizio della pagina e diventa avorio allo scorrimento o all’apertura del menu. Il logo riporta alla home.
 - La testata contiene i collegamenti a [Facebook](https://www.facebook.com/ChaletdelBenessere/) e [WhatsApp](https://wa.me/393932970465) presenti sul [sito dello Chalet](https://chaletdelbenessere.com/). Il pulsante fluttuante in basso a destra apre la stessa chat, senza invio automatico. Al passaggio del mouse o con il focus da tastiera compare «Scrivici».
-- La copertina della home alterna festa, parco e catering ogni otto secondi con una dissolvenza incrociata. Ogni scena ha una foto, un titolo, un testo e due collegamenti. Per scegliere una scena si possono usare i tre puntini o un gesto laterale sullo schermo tattile. Con la riduzione del movimento attiva sul dispositivo, il cambio è solo manuale e immediato.
+- La copertina della home alterna festa, parco e catering ogni otto secondi con una dissolvenza incrociata. Ogni scena ha una foto, un titolo, un testo e due collegamenti. Nei caroselli si sceglie una scena tramite i puntini, con un gesto laterale o con i tasti direzionali. La selezione manuale ferma la rotazione. Il puntino attivo permette di fermarla o riattivarla. Durante la navigazione da tastiera la rotazione resta sospesa finché il focus è nel carosello. Con la riduzione del movimento attiva sul dispositivo, il cambio è solo manuale e immediato.
 - [Lo Chalet](locations/lo-chalet.html) e [il Roof Garden](locations/il-roof-garden.html) presentano gli spazi reali. «Gli spazi della festa» mostra una foto alla volta. I puntini e il gesto laterale permettono di scegliere la foto. Il collegamento «Tutte le foto» porta alla [galleria](locations/foto.html), dove si possono filtrare e ingrandire le immagini. «Precedente» e «Successiva» scorrono la selezione. Esc chiude la vista.
 - [Pacchetti](index.html#pacchetti) raggruppa le dieci pagine del listino per occasione. Restano distinti i due pacchetti per bambini. L’intrattenimento ha tre pagine per fasce d’età e i servizi includono il [catering](servizi/catering.html).
 - Le immagini dei pacchetti cambiano quando si apre una voce. Su desktop la sezione riserva lo spazio per due righe di pulsanti affiancati. Su smartphone ogni pulsante occupa una riga. La sezione Servizi mostra un’anteprima fotografica al passaggio del mouse o con il focus da tastiera. Con un tocco si apre direttamente la pagina del servizio.
@@ -21,9 +21,9 @@ La richiesta di disponibilità mostra un riepilogo sul dispositivo. Non trasmett
 
 ## Caricamento su smartphone e tablet
 
-Le foto in `assets/images/mobile/` sono varianti AVIF leggere. I tag `picture` mantengono le versioni WebP per i browser che ne hanno bisogno. Il logo ha una variante WebP da 100 pixel di larghezza.
+Le foto in `assets/images/mobile/` sono varianti AVIF leggere. La torta e l'aperitivo hanno un taglio dedicato per schermi fino a 520 pixel e uno più ampio fino a 1024 pixel. I tag `picture` mantengono le versioni WebP per i browser che ne hanno bisogno. Le varianti del logo da 72 e 100 pixel sono pensate per la testata sui dispositivi mobili.
 
-Su schermi sotto i 760 pixel la galleria usa miniature AVIF da 384 × 288 pixel in `assets/images/miniature/`. La vista «Tutte» dispone le foto su tre colonne. Fino a 520 pixel, selezionando una categoria si passa a due colonne. Toccando una miniatura si apre la foto originale in formato WebP.
+Su schermi sotto i 760 pixel la galleria usa miniature AVIF da 320 × 240 pixel in `assets/images/miniature/`. La vista «Tutte» dispone le foto su tre colonne. Fino a 520 pixel, selezionando una categoria si passa a due colonne. Un lettore di schermo può annunciare quante foto restano dopo il filtro. Toccando una miniatura si apre la foto grande in formato WebP.
 
 La home dà priorità alla foto iniziale e prepara la successiva poco prima della dissolvenza. Quando il browser segnala il risparmio dati evita il precaricamento delle scene successive. Su schermi fino a 1024 pixel il pulsante fluttuante si nasconde mentre è visibile il modulo di disponibilità. WhatsApp resta raggiungibile dalla testata.
 
@@ -53,7 +53,7 @@ Il simbolo albero e pianeta deriva dal PNG fornito. Lo sfondo bianco è stato ri
 
 Le immagini delle sale e del parco e le foto della galleria provengono dalle pagine pubbliche e dalla [galleria del cliente](https://chaletdelbenessere.com/locations/foto.html). Quattro dettagli illustrativi generati per la proposta sono `torta-festa`, `aperitivo`, `colori` e `disco`, incluse le relative versioni ridotte. Non documentano allestimenti realmente realizzati. Marchio e foto originali restano dei rispettivi titolari. Verificare autorizzazioni e materiali prima del riuso in produzione.
 
-I font Fraunces e DM Sans sono distribuiti localmente, con le licenze [OFL Fraunces](assets/fonts/OFL-Fraunces.txt) e [OFL DM Sans](assets/fonts/OFL-DM-Sans.txt).
+I font [Fraunces](https://fonts.google.com/specimen/Fraunces) e DM Sans sono distribuiti localmente, con le licenze [OFL Fraunces](assets/fonts/OFL-Fraunces.txt) e [OFL DM Sans](assets/fonts/OFL-DM-Sans.txt). Per ridurre i tempi di apertura, il tema usa Fraunces Semibold per i titoli e una variante Bold limitata alle lettere del nome dello Chalet per la testata. Il file variabile completo rimane disponibile per il progetto grafico. Se cambia il nome del sito occorre aggiornare la variante della testata.
 
 I tracciati SVG [Facebook](https://github.com/FortAwesome/Font-Awesome/blob/6.7.2/svgs/brands/facebook-f.svg) e [WhatsApp](https://github.com/FortAwesome/Font-Awesome/blob/6.7.2/svgs/brands/whatsapp.svg) provengono da [Font Awesome Free 6.7.2](https://fontawesome.com/license/free), © 2024 Fonticons, Inc., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Le icone sono integrate nell’HTML, con dimensioni e colori adattati alla demo.
 

@@ -8,14 +8,14 @@
  <title>Dove siamo | Chalet del Benessere</title>
  <meta name="description" content="Mappa e indicazioni per raggiungere lo Chalet del Benessere e il Roof Garden in Largo Erio Nicolò 13, a Roma EUR, nel quartiere Torrino Mezzocammino.">
  <link rel="icon" href="assets/images/favicon.png">
- <link rel="stylesheet" href="styles/site.css?v=3">
- <script src="scripts/site.js?v=3" defer></script>
+ <link rel="stylesheet" href="styles/site.css?v=4">
+ <script src="scripts/site.js?v=4" defer fetchpriority="low"></script>
 </head>
 <body>
 <a href="#contenuto" class="skip">Vai al contenuto</a>
 <header class="header over-photo">
  <div class="head-inner">
- <a class="brand" href="index.html"><img src="assets/images/logo.webp" srcset="assets/images/mobile/logo.webp 100w, assets/images/logo.webp 185w" sizes="(max-width: 759px) 32px, 42px" alt="" width="43" height="65"><span>Chalet <span>del Benessere</span></span></a>
+ <a class="brand" href="index.html"><picture><source media="(max-width: 469px)" srcset="assets/images/mobile/logo-72.webp"><img src="assets/images/logo.webp" srcset="assets/images/mobile/logo.webp 100w, assets/images/logo.webp 185w" sizes="(max-width: 759px) 32px, 42px" alt="" width="43" height="65" fetchpriority="low"></picture><span>Chalet <span>del Benessere</span></span></a>
  <button class="toggle" type="button" aria-expanded="false" aria-label="Apri menu" aria-controls="menu"><svg class="icon menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg><svg class="icon close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
  <nav id="menu" aria-label="Navigazione principale"><a class="mobile-only" href="index.html">Home</a><details class="nav-group"><summary>Le location</summary><div class="drop">
   <a href="locations/il-roof-garden.html">Il Roof Garden</a>
@@ -50,7 +50,7 @@
  </div>
  </div>
 </header>
-<main id="contenuto">
+<main tabindex="-1" id="contenuto">
  <section class="directions-hero" aria-labelledby="titolo-sede">
   <picture>
    <source media="(max-width: 560px) and (orientation: portrait)" type="image/avif" srcset="assets/images/mobile/dove-siamo.avif">
@@ -76,9 +76,9 @@
    <p>Lo Chalet e il Roof Garden si trovano a Roma Sud, lungo la via Cristoforo Colombo, a circa due chilometri dal Grande Raccordo Anulare.</p>
   </div>
   <div class="location-map">
-   <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.79143%2C12.42768" target="_blank" rel="noopener noreferrer" aria-label="Apri in Google Maps le indicazioni per lo Chalet del Benessere">
+   <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.79143%2C12.42768" target="_blank" rel="noopener noreferrer">
     <span class="map-surface">
-     <img src="assets/images/mappa-roma-eur.svg" width="1200" height="700" alt="Mappa di Largo Erio Nicolò 13 lungo via Cristoforo Colombo, a Roma EUR">
+     <img src="assets/images/mappa-roma-eur.svg" loading="lazy" decoding="async" fetchpriority="low" width="1200" height="700" alt="Chalet del Benessere, Largo Erio Nicolò 13, Roma EUR.">
      <span class="map-marker" aria-hidden="true">
       Chalet del Benessere
       <svg viewBox="0 0 40 50">
@@ -114,10 +114,10 @@
  <div><h2>Visite</h2><p>Dal lunedì al venerdì,<br>solo su appuntamento.</p><a class="more" href="contatti.html">Fissa una visita</a></div>
  </div>
  <div class="wrap credits"><span>© Chalet del Benessere</span><a class="more" href="https://www.facebook.com/ChaletdelBenessere/">Facebook</a></div>
-</footer>
 <a class="btn chat-link" href="https://wa.me/393932970465" aria-label="Scrivici su WhatsApp" target="_blank" rel="noopener noreferrer">
  <span aria-hidden="true">Scrivici</span>
  <svg aria-hidden="true" viewBox="0 0 448 512" width="28" height="32" fill="currentColor"><use href="#whatsapp-sign"/></svg>
 </a>
+</footer>
 </body>
 </html>

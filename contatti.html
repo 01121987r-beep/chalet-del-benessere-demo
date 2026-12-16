@@ -8,14 +8,14 @@
  <title>Contatti | Chalet del Benessere</title>
  <meta name="description" content="Telefono, email e WhatsApp dello Chalet del Benessere. Consulta la mappa di Largo Erio Nicolò 13 a Roma EUR e gli orari per visitare le sale su appuntamento.">
  <link rel="icon" href="assets/images/favicon.png">
- <link rel="stylesheet" href="styles/site.css?v=3">
- <script src="scripts/site.js?v=3" defer></script>
+ <link rel="stylesheet" href="styles/site.css?v=4">
+ <script src="scripts/site.js?v=4" defer fetchpriority="low"></script>
 </head>
 <body>
 <a href="#contenuto" class="skip">Vai al contenuto</a>
 <header class="header">
  <div class="head-inner">
- <a class="brand" href="index.html"><img src="assets/images/logo.webp" srcset="assets/images/mobile/logo.webp 100w, assets/images/logo.webp 185w" sizes="(max-width: 759px) 32px, 42px" alt="" width="43" height="65"><span>Chalet <span>del Benessere</span></span></a>
+ <a class="brand" href="index.html"><picture><source media="(max-width: 469px)" srcset="assets/images/mobile/logo-72.webp"><img src="assets/images/logo.webp" srcset="assets/images/mobile/logo.webp 100w, assets/images/logo.webp 185w" sizes="(max-width: 759px) 32px, 42px" alt="" width="43" height="65" fetchpriority="low"></picture><span>Chalet <span>del Benessere</span></span></a>
  <button class="toggle" type="button" aria-expanded="false" aria-label="Apri menu" aria-controls="menu"><svg class="icon menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg><svg class="icon close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
  <nav id="menu" aria-label="Navigazione principale"><a class="mobile-only" href="index.html">Home</a><details class="nav-group"><summary>Le location</summary><div class="drop">
   <a href="locations/il-roof-garden.html">Il Roof Garden</a>
@@ -50,13 +50,11 @@
  </div>
  </div>
 </header>
-<main id="contenuto" class="contacts">
- <section class="inner contact-overview" aria-labelledby="titolo-contatti">
-  <div class="wrap">
-   <div class="contact-heading">
-    <h1 id="titolo-contatti">Contatti</h1>
-    <p>Hai già una data in mente? <a class="contact-text-link" href="prenota-on-line.html">Richiedi disponibilità</a></p>
-   </div>
+<main tabindex="-1" id="contenuto" class="contacts">
+ <section class="wrap contact-overview" aria-labelledby="titolo-contatti">
+  <div class="contact-info">
+   <h1 id="titolo-contatti">Contatti<svg aria-hidden="true" class="rays" viewBox="0 0 83 79" fill="currentColor"><path d="M5 42C3 34 8 11 12 4c2-4 9-3 10 1 1 6-7 29-11 38q-5 5-6-1ZM28 48C32 37 51 18 59 14c6-3 10 3 6 9L34 52q-9 5-6-4ZM44 66c6-5 30-10 35-6 5 3 3 9-3 10l-31 3q-8-2-1-7Z"/></svg></h1>
+   <p class="contact-inquiry">Hai già una data? <a class="contact-text-link" href="prenota-on-line.html">Richiedi disponibilità</a></p>
    <address class="contact-methods">
     <a href="tel:+393932970465" aria-label="Chiama il 393 297 0465">
      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -74,29 +72,27 @@
      <svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><use href="#whatsapp-sign"/></svg>
      <span>Scrivici su WhatsApp</span>
     </a>
+    <a href="dove-siamo.html">
+     <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>
+     <span>Largo Erio Nicolò, 13 · Roma EUR<span class="sr">. Come arrivare</span></span>
+    </a>
    </address>
   </div>
- </section>
-
- <section class="wrap contact-location" aria-labelledby="sede">
-  <div class="contact-address">
-   <p class="eyebrow">Roma EUR · Torrino Mezzocammino</p>
-   <h2 id="sede">Largo Erio Nicolò,&nbsp;13</h2>
-   <a class="contact-text-link" href="dove-siamo.html">Come arrivare</a>
-  </div>
+  <svg class="contact-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+   <path fill="currentColor" d="M0 64C130 52 202 7 362 7C538 7 613 88 820 88C1014 88 1128 26 1284 26C1346 26 1400 33 1440 45V100H0Z"/>
+  </svg>
   <div class="contact-schedule">
-   <dl class="contact-hours">
-    <dt>Orari telefonici</dt>
-    <dd>Dal lunedì al venerdì<br><span>9:00 – 13:00</span> e <span>14:00 – 19:00</span></dd>
-    <dt>Visite su appuntamento</dt>
-    <dd>Dal lunedì al venerdì<br><span>8:30 – 12:30</span> e <span>14:30 – 19:30</span></dd>
-   </dl>
-   <p>Il sabato e la domenica le sale sono riservate agli eventi.</p>
+    <h2>Dal lunedì al venerdì</h2>
+    <dl class="contact-hours">
+     <div><dt>Telefono</dt><dd><span>9:00 – 13:00</span> e <span>14:00 – 19:00</span></dd></div>
+     <div><dt>Visite su appuntamento</dt><dd><span>8:30 – 12:30</span> e <span>14:30 – 19:30</span></dd></div>
+    </dl>
+    <p>Sabato e domenica le sale sono riservate agli eventi.</p>
   </div>
   <div class="location-map">
-   <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.79143%2C12.42768" target="_blank" rel="noopener noreferrer" aria-label="Apri in Google Maps le indicazioni per lo Chalet del Benessere">
+   <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.79143%2C12.42768" target="_blank" rel="noopener noreferrer">
     <span class="map-surface">
-     <img src="assets/images/mappa-roma-eur.svg" width="1200" height="700" alt="Mappa di Largo Erio Nicolò 13 lungo via Cristoforo Colombo, a Roma EUR">
+     <img src="assets/images/mappa-roma-eur.svg" width="1200" height="700" alt="Chalet del Benessere, Largo Erio Nicolò 13, Roma EUR.">
      <span class="map-marker" aria-hidden="true">
       Chalet del Benessere
       <svg viewBox="0 0 40 50">
@@ -124,10 +120,10 @@
  <div><h2>Visite</h2><p>Dal lunedì al venerdì,<br>solo su appuntamento.</p><a class="more" href="contatti.html" aria-current="page">Fissa una visita</a></div>
  </div>
  <div class="wrap credits"><span>© Chalet del Benessere</span><a class="more" href="https://www.facebook.com/ChaletdelBenessere/">Facebook</a></div>
-</footer>
 <a class="btn chat-link" href="https://wa.me/393932970465" aria-label="Scrivici su WhatsApp" target="_blank" rel="noopener noreferrer">
  <span aria-hidden="true">Scrivici</span>
  <svg aria-hidden="true" viewBox="0 0 448 512" width="28" height="32" fill="currentColor"><use href="#whatsapp-sign"/></svg>
 </a>
+</footer>
 </body>
 </html>

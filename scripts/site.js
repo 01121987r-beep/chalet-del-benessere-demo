@@ -5,6 +5,7 @@ const menu = document.querySelector('#menu');
 const toggle = document.querySelector('.toggle');
 const groups = [...menu.querySelectorAll('details')];
 let wasOpen = false;
+let scrolled = window.scrollY > 12;
 
 function menuOpen() {
   return toggle.getAttribute('aria-expanded') === 'true' || groups.some(group => group.open);
@@ -12,7 +13,8 @@ function menuOpen() {
 
 function syncHeader() {
   const open = menuOpen();
-  header.classList.toggle('is-solid', window.scrollY > 12 || open);
+  scrolled = window.scrollY > 12;
+  header.classList.toggle('is-solid', scrolled || open);
   if (wasOpen !== open) {
     wasOpen = open;
     header.dispatchEvent(new Event('menuchange'));
@@ -20,7 +22,9 @@ function syncHeader() {
 }
 
 syncHeader();
-window.addEventListener('scroll', syncHeader, {passive: true});
+window.addEventListener('scroll', () => {
+  if ((window.scrollY > 12) !== scrolled) syncHeader();
+}, {passive: true});
 window.addEventListener('pageshow', syncHeader);
 
 function setMenu(open) {
@@ -38,6 +42,7 @@ groups.forEach(group => {
   });
 });
 function closeOutside(event) {
+  if (!menuOpen()) return;
   if (!menu.contains(event.target) && !toggle.contains(event.target)) setMenu(false);
   else groups.forEach(group => {
     if (!group.contains(event.target)) group.open = false;
@@ -63,13 +68,16 @@ function bindPhotos(container, change) {
     button.addEventListener('click', () => change(Number(button.dataset.step)));
   });
   container.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft') change(-1);
-    if (event.key === 'ArrowRight') change(1);
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    change(event.key === 'ArrowLeft' ? -1 : 1);
   });
   let origin;
   container.addEventListener('touchstart', event => {
     origin = event.touches.length === 1 ? event.touches[0] : null;
   }, {passive: true});
+  container.addEventListener('touchcancel', () => { origin = null; }, {passive: true});
   container.addEventListener('touchend', event => {
     if (!origin) return;
     const dx = event.changedTouches[0].clientX - origin.clientX;
@@ -94,24 +102,41 @@ function setupCarousel(carousel) {
   let visible = !('IntersectionObserver' in window);
   let pointing = false;
   let touching = false;
+  let stopped = false;
   const dots = scenes.map((scene, i) => {
     const dot = document.createElement('button');
     dot.type = 'button';
-    dot.setAttribute('aria-label', scene.getAttribute('aria-label'));
-    dot.setAttribute('aria-current', String(i === index));
     dot.addEventListener('click', () => {
       if (i !== index) move(i - index);
-      else { request++; schedule(); }
+      else if (!reduce.matches) {
+        request++;
+        stopped = !stopped;
+        updateDots();
+        status.textContent = stopped ? 'Rotazione automatica sospesa' : 'Rotazione automatica attivata';
+        schedule();
+      }
     });
     controls.append(dot);
     return dot;
   });
+  function updateDots() {
+    dots.forEach((dot, i) => {
+      const current = i === index;
+      const label = scenes[i].getAttribute('aria-label');
+      const action = stopped ? 'Riprendi la rotazione' : 'Ferma la rotazione';
+      dot.setAttribute('aria-current', String(current));
+      dot.setAttribute('aria-label', current && !reduce.matches ? label + '. ' + action : label);
+      if (current && !reduce.matches) dot.title = action;
+      else dot.removeAttribute('title');
+    });
+  }
+  updateDots();
   controls.hidden = false;
 
   function schedule() {
     clearTimeout(timer);
     clearTimeout(warmup);
-    const hold = reduce.matches || !visible || document.hidden || touching || pointing ||
+    const hold = stopped || reduce.matches || !visible || document.hidden || touching || pointing ||
       menuOpen() || scenes[index].contains(document.activeElement) || controls.querySelector(':focus-visible');
     carousel.classList.toggle('hold', hold);
     if (hold) return;
@@ -141,14 +166,15 @@ function setupCarousel(carousel) {
     const old = scenes[index];
     const focusedLink = [...old.querySelectorAll('a')].indexOf(document.activeElement);
     index = target;
+    if (manual) stopped = true;
     carousel.classList.add('moved');
     scenes.forEach((scene, i) => {
       scene.classList.toggle('leaving', scene === old);
       scene.classList.toggle('active', i === index);
       scene.toggleAttribute('inert', i !== index);
       scene.setAttribute('aria-hidden', String(i !== index));
-      dots[i].setAttribute('aria-current', String(i === index));
     });
+    updateDots();
     if (manual) {
       status.textContent = scenes[index].getAttribute('aria-label');
       if (focusedLink !== -1) {
@@ -162,7 +188,7 @@ function setupCarousel(carousel) {
   }
 
   bindPhotos(carousel, move);
-  reduce.addEventListener('change', schedule);
+  reduce.addEventListener('change', () => { updateDots(); schedule(); });
   document.addEventListener('visibilitychange', schedule);
   header.addEventListener('menuchange', schedule);
   carousel.addEventListener('focusin', schedule);
@@ -261,11 +287,13 @@ if (gallery) {
   const shots = [...gallery.querySelectorAll('.shot')];
   const modal = gallery.querySelector('dialog');
   const frame = modal.querySelector('.enlarged');
+  const status = gallery.querySelector('#gallery-status');
   let current;
   filters.forEach(button => button.addEventListener('click', () => {
     filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
     const kind = button.dataset.filter;
     shots.forEach(shot => { shot.hidden = kind !== 'all' && kind !== shot.dataset.kind; });
+    status.textContent = button.textContent + ', ' + shots.filter(shot => !shot.hidden).length + ' foto';
   }));
   function show(shot) {
     current = shot;
@@ -300,6 +328,7 @@ if (form) {
     formVisibility.observe(form);
   }
   const day = form.querySelector('#day');
+  const hint = form.querySelector('#day-hint');
   const place = form.querySelector('#place');
   const occasion = form.querySelector('#event');
   const people = form.querySelector('#people');
@@ -317,6 +346,9 @@ if (form) {
     if (day.value && occasion.value === '4' && weekend) message = 'Scegli un giorno dal lunedì al venerdì o il pacchetto del weekend.';
     if (day.value && occasion.value === '5' && !weekend) message = 'Scegli sabato o domenica oppure il pacchetto in settimana.';
     day.setCustomValidity(message);
+    if (hint.textContent !== message) hint.textContent = message;
+    if (message) day.setAttribute('aria-invalid', 'true');
+    else day.removeAttribute('aria-invalid');
   }
   form.addEventListener('input', () => {
     output.hidden = true;

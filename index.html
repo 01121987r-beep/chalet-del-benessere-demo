@@ -9,14 +9,14 @@
  <meta name="description" content="Lo Chalet e il Roof Garden, due location con parco a uso esclusivo per feste private, compleanni e cerimonie a Roma EUR. Scopri i pacchetti e richiedi la data.">
  <link rel="icon" href="assets/images/favicon.png">
  <link rel="preload" as="image" type="image/avif" media="(max-width: 520px)" href="assets/images/mobile/torta-festa.avif" fetchpriority="high">
- <link rel="stylesheet" href="styles/site.css?v=3">
- <script src="scripts/site.js?v=3" defer></script>
+ <link rel="stylesheet" href="styles/site.css?v=4">
+ <script src="scripts/site.js?v=4" defer fetchpriority="low"></script>
 </head>
 <body>
 <a href="#contenuto" class="skip">Vai al contenuto</a>
 <header class="header over-photo">
  <div class="head-inner">
- <a class="brand" href="index.html"><img src="assets/images/logo.webp" srcset="assets/images/mobile/logo.webp 100w, assets/images/logo.webp 185w" sizes="(max-width: 759px) 32px, 42px" alt="" width="43" height="65"><span>Chalet <span>del Benessere</span></span></a>
+ <a class="brand" href="index.html"><picture><source media="(max-width: 469px)" srcset="assets/images/mobile/logo-72.webp"><img src="assets/images/logo.webp" srcset="assets/images/mobile/logo.webp 100w, assets/images/logo.webp 185w" sizes="(max-width: 759px) 32px, 42px" alt="" width="43" height="65" fetchpriority="low"></picture><span>Chalet <span>del Benessere</span></span></a>
  <button class="toggle" type="button" aria-expanded="false" aria-label="Apri menu" aria-controls="menu"><svg class="icon menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg><svg class="icon close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
  <nav id="menu" aria-label="Navigazione principale"><a class="mobile-only" href="index.html" aria-current="page">Home</a><details class="nav-group"><summary>Le location</summary><div class="drop">
   <a href="locations/il-roof-garden.html">Il Roof Garden</a>
@@ -51,7 +51,7 @@
  </div>
  </div>
 </header>
-<main id="contenuto">
+<main tabindex="-1" id="contenuto">
 <h1 class="sr">Chalet del Benessere, feste ed eventi privati a Roma EUR</h1>
 <section class="hero carousel" aria-label="Feste nel parco" aria-roledescription="carosello">
  <div class="carousel-dots" role="group" aria-label="Scegli la scena" hidden>
@@ -59,7 +59,7 @@
  </div>
  <div class="scene active" role="group" aria-roledescription="diapositiva" aria-label="Chalet del Benessere">
   <div class="scene-visual">
-   <picture><source media="(max-width: 520px)" type="image/avif" srcset="assets/images/mobile/torta-festa.avif"><img class="photo torta-festa" src="assets/images/torta-festa.webp" srcset="assets/images/torta-festa-960.webp 960w, assets/images/torta-festa.webp 1839w" sizes="100vw" width="1839" height="855" alt="Torta di compleanno con fragole e candeline in giardino" fetchpriority="high"></picture>
+   <picture><source media="(max-width: 520px)" type="image/avif" srcset="assets/images/mobile/torta-festa.avif"><source media="(max-width: 1024px)" type="image/avif" srcset="assets/images/mobile/torta-festa-ampia.avif"><img class="photo torta-festa" src="assets/images/torta-festa.webp" srcset="assets/images/torta-festa-960.webp 960w, assets/images/torta-festa.webp 1839w" sizes="100vw" width="1839" height="855" alt="Torta di compleanno con fragole e candeline in giardino" fetchpriority="high"></picture>
   </div>
   <div class="wrap cover">
    <div class="intro">
@@ -91,7 +91,7 @@
  </div>
  <div class="scene" inert aria-hidden="true" role="group" aria-roledescription="diapositiva" aria-label="Tutti a tavola">
   <div class="scene-visual">
-   <picture><source media="(max-width: 520px)" type="image/avif" srcset="assets/images/mobile/aperitivo.avif"><img class="photo aperitivo" src="assets/images/aperitivo.webp" srcset="assets/images/aperitivo-960.webp 960w, assets/images/aperitivo.webp 1840w" sizes="100vw" width="1840" height="855" alt="Bruschette e fiori colorati per un aperitivo all’aperto" loading="lazy" fetchpriority="low" decoding="async"></picture>
+   <picture><source media="(max-width: 520px)" type="image/avif" srcset="assets/images/mobile/aperitivo.avif"><source media="(max-width: 1024px)" type="image/avif" srcset="assets/images/mobile/aperitivo-ampia.avif"><img class="photo aperitivo" src="assets/images/aperitivo.webp" srcset="assets/images/aperitivo-960.webp 960w, assets/images/aperitivo.webp 1840w" sizes="100vw" width="1840" height="855" alt="Bruschette e fiori colorati per un aperitivo all’aperto" loading="lazy" fetchpriority="low" decoding="async"></picture>
   </div>
   <div class="wrap cover">
    <div class="intro">
@@ -152,10 +152,10 @@
  <div><h2>Visite</h2><p>Dal lunedì al venerdì,<br>solo su appuntamento.</p><a class="more" href="contatti.html">Fissa una visita</a></div>
  </div>
  <div class="wrap credits"><span>© Chalet del Benessere</span><a class="more" href="https://www.facebook.com/ChaletdelBenessere/">Facebook</a></div>
-</footer>
 <a class="btn chat-link" href="https://wa.me/393932970465" aria-label="Scrivici su WhatsApp" target="_blank" rel="noopener noreferrer">
  <span aria-hidden="true">Scrivici</span>
  <svg aria-hidden="true" viewBox="0 0 448 512" width="28" height="32" fill="currentColor"><use href="#whatsapp-sign"/></svg>
 </a>
+</footer>
 </body>
 </html>

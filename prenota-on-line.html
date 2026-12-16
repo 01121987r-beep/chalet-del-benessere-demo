@@ -8,14 +8,14 @@
  <title>Richiedi disponibilità | Chalet del Benessere</title>
  <meta name="description" content="Indica il giorno, il tipo di festa e il numero degli invitati. La disponibilità va confermata con lo staff.">
  <link rel="icon" href="assets/images/favicon.png">
- <link rel="stylesheet" href="styles/site.css?v=3">
- <script src="scripts/site.js?v=3" defer></script>
+ <link rel="stylesheet" href="styles/site.css?v=4">
+ <script src="scripts/site.js?v=4" defer fetchpriority="low"></script>
 </head>
 <body>
 <a href="#contenuto" class="skip">Vai al contenuto</a>
 <header class="header">
  <div class="head-inner">
- <a class="brand" href="index.html"><img src="assets/images/logo.webp" srcset="assets/images/mobile/logo.webp 100w, assets/images/logo.webp 185w" sizes="(max-width: 759px) 32px, 42px" alt="" width="43" height="65"><span>Chalet <span>del Benessere</span></span></a>
+ <a class="brand" href="index.html"><picture><source media="(max-width: 469px)" srcset="assets/images/mobile/logo-72.webp"><img src="assets/images/logo.webp" srcset="assets/images/mobile/logo.webp 100w, assets/images/logo.webp 185w" sizes="(max-width: 759px) 32px, 42px" alt="" width="43" height="65" fetchpriority="low"></picture><span>Chalet <span>del Benessere</span></span></a>
  <button class="toggle" type="button" aria-expanded="false" aria-label="Apri menu" aria-controls="menu"><svg class="icon menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg><svg class="icon close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
  <nav id="menu" aria-label="Navigazione principale"><a class="mobile-only" href="index.html">Home</a><details class="nav-group"><summary>Le location</summary><div class="drop">
   <a href="locations/il-roof-garden.html">Il Roof Garden</a>
@@ -50,17 +50,18 @@
  </div>
  </div>
 </header>
-<main id="contenuto">
+<main tabindex="-1" id="contenuto">
 <section class="wrap section booking split">
  <div><p class="eyebrow">Prenota online</p><h1>Richiedi disponibilità</h1><p class="lead">Indica il giorno, il tipo di festa e il numero degli invitati. La disponibilità va confermata con lo staff.</p>
  <p>Preferisci parlarne a voce?</p><a class="btn dark compact" href="tel:+393932970465">Chiama il 393 297 0465</a></div>
- <form id="request" autocomplete="off">
- <p class="note">Anteprima dimostrativa. Nessuna richiesta viene inviata e nessuna data viene bloccata.</p>
+ <form id="request" aria-label="Richiedi disponibilità" aria-describedby="request-note" autocomplete="off">
+ <p class="note" id="request-note">Anteprima dimostrativa. Nessuna richiesta viene inviata e nessuna data viene bloccata.</p>
  <label>Tipo di evento<select required id="event"><option value="">Scegli l’occasione</option><option value="4">Feste bambini lun–ven</option><option value="5">Feste bambini sab–dom</option><option value="6">Battesimi</option><option value="7">Comunioni e cresime</option><option value="8">Speciale 18 anni</option><option value="9">Speciale 30 anni</option><option value="10">Speciale laurea</option><option value="11">Compleanni adulti</option><option value="12">Pranzi e cene</option><option value="13">Cena di classe</option><option value="other">Altro evento</option></select></label>
- <div class="pair"><label>Data dell’evento<input type="date" id="day" required></label><label>Invitati<input type="number" inputmode="numeric" id="people" min="1" placeholder="Es. 35" required></label></div>
+ <div class="pair"><label>Data dell’evento<input type="date" id="day" aria-describedby="day-hint" required></label><label>Invitati<input type="number" inputmode="numeric" id="people" min="1" placeholder="Es. 35" required></label></div>
+ <p class="note day-hint" id="day-hint" role="status"></p>
  <label>Location preferita<select id="place"><option value="">Nessuna preferenza</option><option value="2">Lo Chalet</option><option value="1">Il Roof Garden</option></select></label>
  <button type="submit" class="btn dark">Prepara la richiesta</button>
- <div class="output" hidden tabindex="-1"><h2>La tua anteprima</h2><p></p><span>Per chiedere conferma, contatta direttamente lo staff.</span><a class="btn dark compact" href="contatti.html">Vai ai contatti</a></div>
+ <div class="output" hidden tabindex="-1" role="region" aria-labelledby="preview-title" aria-describedby="preview-data"><h2 id="preview-title">La tua anteprima</h2><p id="preview-data"></p><span>Per chiedere conferma, contatta direttamente lo staff.</span><a class="btn dark compact" href="contatti.html">Vai ai contatti</a></div>
  </form></section>
  <section class="wrap process"><div class="facts"><h2>Come si prenota</h2><dl><dt>Chiedi la data</dt><dd>Contatta lo staff per verificare la disponibilità e scegliere la sala.</dd><dt>Concorda la prenotazione</dt><dd>Una volta definita la proposta, lo staff ti comunica le modalità per versare l’acconto.</dd><dt>Completa la scheda evento</dt><dd>Conferma gli ospiti, il menù e i servizi insieme allo staff. Per le modifiche, ricontattalo almeno sette giorni prima della festa.</dd></dl></div></section>
 </main>
@@ -77,10 +78,10 @@
  <div><h2>Visite</h2><p>Dal lunedì al venerdì,<br>solo su appuntamento.</p><a class="more" href="contatti.html">Fissa una visita</a></div>
  </div>
  <div class="wrap credits"><span>© Chalet del Benessere</span><a class="more" href="https://www.facebook.com/ChaletdelBenessere/">Facebook</a></div>
-</footer>
 <a class="btn chat-link" href="https://wa.me/393932970465" aria-label="Scrivici su WhatsApp" target="_blank" rel="noopener noreferrer">
  <span aria-hidden="true">Scrivici</span>
  <svg aria-hidden="true" viewBox="0 0 448 512" width="28" height="32" fill="currentColor"><use href="#whatsapp-sign"/></svg>
 </a>
+</footer>
 </body>
 </html>

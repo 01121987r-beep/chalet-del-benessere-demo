@@ -8,14 +8,14 @@
  <title>Galleria foto | Chalet del Benessere</title>
  <meta name="description" content="Esplora le sale, il parco e gli allestimenti dello Chalet e del Roof Garden a Roma EUR.">
  <link rel="icon" href="../assets/images/favicon.png">
- <link rel="stylesheet" href="../styles/site.css?v=3">
- <script src="../scripts/site.js?v=3" defer></script>
+ <link rel="stylesheet" href="../styles/site.css?v=4">
+ <script src="../scripts/site.js?v=4" defer fetchpriority="low"></script>
 </head>
 <body>
 <a href="#contenuto" class="skip">Vai al contenuto</a>
 <header class="header">
  <div class="head-inner">
- <a class="brand" href="../index.html"><img src="../assets/images/logo.webp" srcset="../assets/images/mobile/logo.webp 100w, ../assets/images/logo.webp 185w" sizes="(max-width: 759px) 32px, 42px" alt="" width="43" height="65"><span>Chalet <span>del Benessere</span></span></a>
+ <a class="brand" href="../index.html"><picture><source media="(max-width: 469px)" srcset="../assets/images/mobile/logo-72.webp"><img src="../assets/images/logo.webp" srcset="../assets/images/mobile/logo.webp 100w, ../assets/images/logo.webp 185w" sizes="(max-width: 759px) 32px, 42px" alt="" width="43" height="65" fetchpriority="low"></picture><span>Chalet <span>del Benessere</span></span></a>
  <button class="toggle" type="button" aria-expanded="false" aria-label="Apri menu" aria-controls="menu"><svg class="icon menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg><svg class="icon close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
  <nav id="menu" aria-label="Navigazione principale"><a class="mobile-only" href="../index.html">Home</a><details class="nav-group"><summary>Le location</summary><div class="drop">
   <a href="../locations/il-roof-garden.html">Il Roof Garden</a>
@@ -50,9 +50,10 @@
  </div>
  </div>
 </header>
-<main id="contenuto">
+<main tabindex="-1" id="contenuto">
 <section class="wrap section gallery"><p class="eyebrow">Le location</p><h1>Galleria foto</h1>
  <div class="filters" role="group" aria-label="Filtra le fotografie"><button type="button" data-filter="all" aria-pressed="true">Tutte</button><button type="button" aria-pressed="false" data-filter="0">Lo Chalet</button><button type="button" aria-pressed="false" data-filter="1">Roof Garden</button><button type="button" aria-pressed="false" data-filter="2">Parco</button><button type="button" aria-pressed="false" data-filter="3">Feste</button></div>
+ <p class="sr" role="status" id="gallery-status"></p>
  <div class="album"><button type="button" class="shot" data-kind="0" aria-label="Lo Chalet. Ingrandisci foto. Tavoli e sedie nella sala in legno con vista sul giardino"><picture><source media="(max-width: 759px)" type="image/avif" srcset="../assets/images/miniature/chalet.avif"><source media="(max-width: 1024px)" type="image/avif" srcset="../assets/images/mobile/chalet.avif"><img class="photo chalet " src="../assets/images/chalet.webp" width="1220" height="915" alt="Tavoli e sedie nella sala in legno con vista sul giardino" fetchpriority="high"></picture><span>Lo Chalet<svg class="icon expand" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10V5h5m4 0h5v5M5 14v5h5m4 0h5v-5"/></svg></span></button>
 <button type="button" class="shot" data-kind="0" aria-label="Lo Chalet. Ingrandisci foto. Divani e camino accanto alle vetrate dello Chalet"><picture><source media="(max-width: 759px)" type="image/avif" srcset="../assets/images/miniature/camino.avif"><source media="(max-width: 1024px)" type="image/avif" srcset="../assets/images/mobile/camino.avif"><img class="photo camino " src="../assets/images/camino.webp" width="1220" height="915" alt="Divani e camino accanto alle vetrate dello Chalet" loading="lazy" fetchpriority="low" decoding="async"></picture><span>Lo Chalet<svg class="icon expand" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10V5h5m4 0h5v5M5 14v5h5m4 0h5v-5"/></svg></span></button>
 <button type="button" class="shot" data-kind="0" aria-label="Lo Chalet. Ingrandisci foto. Lo Chalet con gli ombrelloni davanti alla sala"><picture><source media="(max-width: 759px)" type="image/avif" srcset="../assets/images/miniature/veranda.avif"><source media="(max-width: 1024px)" type="image/avif" srcset="../assets/images/mobile/veranda.avif"><img class="photo veranda " src="../assets/images/veranda.webp" width="940" height="423" alt="Lo Chalet con gli ombrelloni davanti alla sala" loading="lazy" fetchpriority="low" decoding="async"></picture><span>Lo Chalet<svg class="icon expand" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10V5h5m4 0h5v5M5 14v5h5m4 0h5v-5"/></svg></span></button>
@@ -91,10 +92,10 @@
  <div><h2>Visite</h2><p>Dal lunedì al venerdì,<br>solo su appuntamento.</p><a class="more" href="../contatti.html">Fissa una visita</a></div>
  </div>
  <div class="wrap credits"><span>© Chalet del Benessere</span><a class="more" href="https://www.facebook.com/ChaletdelBenessere/">Facebook</a></div>
-</footer>
 <a class="btn chat-link" href="https://wa.me/393932970465" aria-label="Scrivici su WhatsApp" target="_blank" rel="noopener noreferrer">
  <span aria-hidden="true">Scrivici</span>
  <svg aria-hidden="true" viewBox="0 0 448 512" width="28" height="32" fill="currentColor"><use href="#whatsapp-sign"/></svg>
 </a>
+</footer>
 </body>
 </html>
