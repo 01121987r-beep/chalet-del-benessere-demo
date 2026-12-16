@@ -40,10 +40,14 @@ button,summary,select { cursor: pointer }
 button,select,input { font: inherit; color: inherit; min-width: 0 }
 button { border: 0; background: none; padding: 0; display: inline-grid; place-items: center; min-width: 44px; min-height: 44px }
 a { color: inherit; text-decoration: none }
+:is(a,button,summary) { -webkit-tap-highlight-color: transparent }
+:is(a,button,summary,input,select):focus { outline: none }
 :is(a,button,summary,input,select):focus-visible {
-  outline: 0;
-  color: #141d18 !important;
-  background-color: #ffb1cf !important;
+  color: var(--ink) !important;
+  background-color: var(--gold) !important;
+}
+.btn.sun:focus-visible,.filters button[aria-pressed=true]:focus-visible {
+  background-color: var(--coral) !important;
 }
 summary { list-style: none }
 summary::-webkit-details-marker { display: none }
@@ -124,7 +128,7 @@ h3 { font-size: clamp(1.75rem, 3.2vw, 3rem) }
 .sun { background: var(--gold); color: #0a3629 }
 .cream { --wash: #ffc9b7; background: var(--paper); color: var(--ink) }
 .btn.compact { font-size: .93rem; min-height: 45px; padding: .72em 1.15rem }
-.venue-text .btn,.booking .btn.compact { margin-top: 16px }
+.booking .btn.compact { margin-top: 16px }
 .split { display: grid; align-items: center; gap: 2rem; grid-template-columns: minmax(0,1fr) }
 .line { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; justify-content: space-between; margin-bottom: 2.4rem }
 
@@ -317,10 +321,9 @@ body:has(dialog[open], #request input:focus, #request select:focus) .chat-link {
 }
 
 /* Le scene condividono la stessa cella, così il testo più lungo riserva lo spazio. */
-.hero {
-  --photo-h: clamp(280px, 48svh, 480px);
+.carousel {
+  --photo-h: 100%;
   --photo-fade: 1.15s;
-  --wave-h: clamp(34px, 5.6vw, 92px);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -330,7 +333,11 @@ body:has(dialog[open], #request input:focus, #request select:focus) .chat-link {
   overflow: hidden;
   touch-action: pan-y pinch-zoom;
 }
-.hero::before {
+.hero {
+  --photo-h: clamp(280px, 48svh, 480px);
+  --wave-h: clamp(34px, 5.6vw, 92px);
+}
+.hero::before,.directions-hero::before {
   content: "";
   position: absolute;
   z-index: 2;
@@ -348,7 +355,7 @@ body:has(dialog[open], #request input:focus, #request select:focus) .chat-link {
   color: var(--paper);
   pointer-events: none;
 }
-.scene,.hero-dots { grid-area: 1 / 1; min-width: 0 }
+.scene,.carousel-dots { grid-area: 1 / 1; min-width: 0 }
 .scene {
   position: relative;
   display: grid;
@@ -376,8 +383,8 @@ body:has(dialog[open], #request input:focus, #request select:focus) .chat-link {
   visibility: hidden;
   transition: visibility 0s var(--photo-fade);
 }
-.hero.moved .active .scene-visual { animation: photo-fade var(--photo-fade) ease-in-out both }
-.scene:is(.active,.leaving) .scene-visual img {
+.carousel.moved .active .scene-visual { animation: photo-fade var(--photo-fade) ease-in-out both }
+.hero .scene:is(.active,.leaving) .scene-visual img {
   animation: photo-zoom 9s ease-out both;
 }
 .scene.leaving .scene-visual img,
@@ -422,19 +429,21 @@ body:has(dialog[open], #request input:focus, #request select:focus) .chat-link {
 .rays { display: inline-block; color: var(--gold); width: .58em; vertical-align: top; margin: -.08em 0 0 .13em; transform-origin: left bottom; animation: pop .7s var(--ease) .17s backwards }
 .intro .lead { max-width: 24em; font-weight: 480; margin: 1.1em 0 1.28em; text-wrap: pretty; font-size: clamp(1rem, 1.54vw, 1.4rem); line-height: 1.43 }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(10px, 1.15vw, 18px) }
-.hero-dots {
+.carousel-dots {
   position: relative;
   z-index: 5;
-  place-self: end center;
-  margin-bottom: calc(8px + var(--wave-h) * .32);
   display: flex;
 }
-.hero-dots button {
+.hero .carousel-dots {
+  place-self: end center;
+  margin-bottom: calc(8px + var(--wave-h) * .32);
+}
+.carousel-dots button {
   min-width: 32px;
   min-height: 44px;
   touch-action: manipulation;
 }
-.hero-dots button::before {
+.carousel-dots button::before {
   content: "";
   width: 8px;
   height: 8px;
@@ -444,12 +453,13 @@ body:has(dialog[open], #request input:focus, #request select:focus) .chat-link {
   box-shadow: 0 1px 5px #031b1080;
   transition: transform .32s var(--ease), opacity .24s, background-color .24s;
 }
-.hero-dots button[aria-current="true"]::before {
+.carousel-dots button[aria-current="true"]::before {
   background: var(--gold);
   transform: scale(1.45);
   opacity: 1;
 }
-.hero-dots button:focus-visible::before { background: var(--ink); opacity: 1 }
+.carousel-dots button:focus-visible { background: transparent !important }
+.carousel-dots button:focus-visible::before { background: var(--coral); transform: scale(1.7); opacity: 1 }
 @media (max-width: 395px) {
   .actions .btn { padding-inline: .9rem; font-size: .86rem }
 }
@@ -464,7 +474,7 @@ body:has(dialog[open], #request input:focus, #request select:focus) .chat-link {
 @media (max-width: 739px) and (orientation: portrait) {
   .hero { min-height: min(100svh, 960px); --photo-h: min(53svh, 510px) }
   .cover { padding-bottom: 90px }
-  .hero-dots { margin-bottom: 26px }
+  .hero .carousel-dots { margin-bottom: 26px }
 }
 @media (max-width: 739px) and (max-height: 750px) {
   .hero { --photo-h: clamp(214px, 100svh - 350px, 50svh) }
@@ -525,7 +535,8 @@ body:has(dialog[open], #request input:focus, #request select:focus) .chat-link {
 }
 .services .feature-photo { order: -1 }
 .event-list .eyebrow,.services .eyebrow,.venues .eyebrow,.inner .eyebrow,.gallery .eyebrow,.booking .eyebrow { color: #a53414 }
-.event-list,.service-list { padding-top: 1rem }
+.event-list { --option-gap: .625rem; --panel-bottom: 1rem }
+.service-list { padding-top: 1rem }
 .event { border-bottom: 1px solid var(--line) }
 .event summary {
   display: flex; align-items: center; justify-content: space-between;
@@ -533,10 +544,21 @@ body:has(dialog[open], #request input:focus, #request select:focus) .chat-link {
   line-height: 1.18;
 }
 .event .plus { width: .84em; height: .84em; stroke-width: 1.45 }
+.event summary:focus-visible {
+  color: #a53414 !important;
+  background-color: transparent !important;
+}
+.event summary:focus-visible .plus { stroke-width: 2.8 }
 .event[open] .plus { transform: rotate(45deg) }
-.event[open] div { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 1rem; animation: enter .32s var(--ease) }
-.service-list,.contact-list { display: grid; gap: 8px }
-.event a,.service-list a,.contact-list a,aside a.more {
+.event[open] > div {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: var(--option-gap);
+  padding-bottom: var(--panel-bottom);
+  animation: enter .32s var(--ease);
+}
+.service-list { display: grid; gap: 8px }
+.event a,.service-list a,aside a.more {
   display: flex;
   justify-content: flex-start;
   min-height: 46px;
@@ -546,8 +568,8 @@ body:has(dialog[open], #request input:focus, #request select:focus) .chat-link {
   color: var(--ink);
   transition: background-color .24s, color .24s, border-radius .32s var(--ease), transform .2s var(--ease);
 }
-.contact-list a,aside a.more { background: var(--paper) }
-aside a.more { margin-top: 8px }
+.event a.more { justify-content: center; text-align: center; text-wrap: balance; min-height: 3.25rem }
+aside a.more { margin-top: 8px; background: var(--paper) }
 .venues { background: var(--mint) }
 .venue-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 38px }
 .venue-grid a { display: block }
@@ -575,9 +597,28 @@ footer { color: var(--paper); background: var(--ink); font-size: .96rem }
 }
 @media (min-width: 760px) {
   .feature { --inset: clamp(var(--pad), 50vw - 640px, 180px) }
-  .event-list { margin-inline: 0 var(--inset) }
+  /* Lo spazio delle due righe resta nella colonna, anche a pannelli chiusi. */
+  .event-list {
+    --option-h: 3.25rem;
+    --second-row: calc(var(--option-h) + var(--option-gap));
+    margin-inline: 0 var(--inset);
+    padding-bottom: calc(var(--option-h) + var(--second-row) + var(--panel-bottom));
+  }
+  .event-list:has(.event[open]) { padding-bottom: var(--second-row) }
+  .event-list:has(.event[open] a:nth-child(3)) { padding-bottom: 0 }
+  .event[open] > div { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .event a.more {
+    min-height: var(--option-h);
+    padding: .45rem .6rem;
+    font-size: clamp(.875rem,1.25vw,1rem);
+  }
   .service-copy { margin-inline: var(--inset) 0 }
   .feature-photo { aspect-ratio: 1.32; min-height: 395px }
+  .packages .feature-photo {
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-height: clamp(410px, 38vw, 630px);
+  }
   .services .feature-photo { order: initial; aspect-ratio: 1.23; min-height: 450px }
   .services p:not(.eyebrow),.venue-grid p { font-size: clamp(1rem,1.3vw,1.16rem) }
 }
@@ -592,14 +633,65 @@ main > .section:first-child { padding-top: calc(var(--header) + var(--space)) }
 .inner .photo { aspect-ratio: 1.28; border-radius: 3px }
 .inner .tour { display: flex; width: fit-content; margin-top: 14px }
 .inner h1,.booking h1 { font-size: clamp(2.32rem,10vw,5.6rem); overflow-wrap: anywhere }
-.inner .address { display: flex; gap: .5rem; align-items: center; margin-bottom: 18px; font-weight: 650 }
-.address .pin { color: #a53414 }
-.triptych,.album { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(10px,1.8vw,28px) }
-.triptych .photo,.album .photo { aspect-ratio: 1.23; height: auto }
-.triptych picture:first-child .photo { grid-column: 1/-1; aspect-ratio: 1.65 }
-.venue-text { margin-top: clamp(38px,5vw,88px); align-items: start }
-.venue-text p { margin-top: 1em }
+.venue-spaces {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: clamp(1.35rem,3vw,2rem);
+}
+.space-gallery {
+  --caption-inset: clamp(1rem, 2.2vw, 2.2rem);
+  --caption-bottom: clamp(.5rem, 1.3vw, 1.3rem);
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+.space-gallery .scene-visual::after {
+  background: linear-gradient(0deg,rgba(5,31,23,.88),transparent 40%);
+}
+.space-caption {
+  position: absolute;
+  z-index: 1;
+  left: var(--caption-inset);
+  right: calc(var(--caption-inset) + 6.5rem);
+  bottom: var(--caption-bottom);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font: 560 clamp(1.1rem,2vw,1.8rem)/1.1 var(--display);
+}
+.space-gallery .leaving .space-caption { opacity: 0; transition: opacity .18s ease-out }
+.space-gallery.moved .active .space-caption { animation: photo-fade .45s ease-out .32s both }
+.space-gallery .carousel-dots {
+  place-self: end;
+  margin: 0 calc(var(--caption-inset) - 10px) var(--caption-bottom) 0;
+}
+.venue-text { max-width: 62ch; font-size: clamp(1rem,1.25vw,1.16rem) }
+.venue-text p + p { margin-top: 1em }
 .venue-text p a { font-weight: 750; color: #a53414 }
+.venue-text .actions { margin-top: 1.6em }
+.venue-text .actions .btn { padding-inline: clamp(.9rem, 1.6vw, 1.55rem) }
+@media (min-width: 580px) and (max-width: 899px) {
+  .space-gallery { aspect-ratio: 16 / 9 }
+}
+@media (min-width: 900px) {
+  .venue-spaces {
+    grid-template-columns: minmax(0,1.48fr) minmax(0,1fr);
+    grid-template-areas: "photo title" "photo copy";
+    gap: clamp(20px,2vw,32px) clamp(40px,5.5vw,86px);
+  }
+  .space-gallery {
+    grid-area: photo;
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-height: clamp(430px,38vw,560px);
+  }
+  .venue-spaces h2 {
+    grid-area: title;
+    align-self: end;
+    max-width: 10ch;
+    font-size: clamp(3rem,4.7vw,4.4rem);
+  }
+  .venue-text { grid-area: copy; align-self: start }
+}
 .info-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 45px; align-items: start }
 .facts h2,aside h2 { font-size: clamp(1.95rem,3.8vw,3.7rem); margin-bottom: .67em }
 .facts dt { padding-top: clamp(18px,2.1vw,36px); border-top: 1px solid var(--line) }
@@ -608,17 +700,206 @@ main > .section:first-child { padding-top: calc(var(--header) + var(--space)) }
 aside { padding: clamp(24px, 3vw, 44px); background: #ffe1d8 }
 aside p + h2.eyebrow { font-size: .75rem; margin: 2rem 0 .4rem }
 aside a.more { min-height: 48px }
-.contact-list { max-width: 27rem; font-size: clamp(.94rem,1.7vw,1.28rem); overflow-wrap: anywhere }
-.contact-list a { min-height: 54px }
 @media (min-width: 760px) {
   .inner .photo { aspect-ratio: 1.25; min-height: 365px }
   .inner h1,.booking h1 { font-size: clamp(2.55rem,5.28vw,5.38rem) }
   .info-grid { grid-template-columns: 1.72fr 1fr; gap: 7vw }
-  .triptych,.album { grid-template-columns: repeat(3,minmax(0,1fr)) }
-  .triptych picture:first-child .photo { grid-column: auto; aspect-ratio: 1.23 }
+}
+@media (min-width: 1025px) {
+  .info-grid > aside {
+    position: sticky;
+    top: calc(var(--header) + 1.5rem);
+    max-height: calc(100dvh - var(--header) - 3rem);
+    overflow-y: auto;
+  }
+}
+
+/* Dove siamo */
+.directions-hero {
+  --wave-h: clamp(32px, 4.2vw, 78px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-items: end;
+  min-height: clamp(380px, 54svh, 510px);
+  overflow: hidden;
+  color: var(--paper);
+  background-color: var(--ink);
+}
+.directions-hero .photo,.directions-hero::after {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.directions-hero .photo { object-position: 64% 46% }
+.directions-hero::after {
+  content: "";
+  background: linear-gradient(0deg, #041e18ec, #05291f9c 38%, transparent 76%);
+  pointer-events: none;
+}
+.directions-heading {
+  position: relative;
+  z-index: 3;
+  padding-block: calc(var(--header) + 32px) calc(var(--wave-h) + 24px);
+  animation: enter .55s var(--ease);
+}
+.directions-heading .eyebrow {
+  margin-bottom: 1rem;
+  font-size: clamp(.625rem, 2.7vw, .81rem);
+  letter-spacing: .12em;
+}
+.directions-heading h1 {
+  font-size: clamp(2.85rem, 13.2vw, 5.2rem);
+  line-height: .98;
+  letter-spacing: -.035em;
+}
+.directions-address {
+  margin-top: clamp(10px,1.3vw,20px);
+  display: inline-flex;
+  align-items: center;
+  gap: .54em;
+  min-height: 44px;
+  font-size: clamp(1rem,1.5vw,1.35rem);
+  font-weight: 620;
+  transition: color .22s;
+}
+.directions-address .pin { width: 1.25em; height: 1.25em }
+.directions-address:focus-visible .pin { color: currentColor }
+.directions .contact-address h2 { font-size: clamp(2.3rem,4vw,3.8rem) }
+.directions .contact-address p { margin-top: 1rem }
+.directions p { font-size: clamp(1rem,1.17vw,1.12rem); text-wrap: pretty }
+.directions-notes { grid-area: schedule; align-self: start }
+.directions-notes h3 { font-size: clamp(1.38rem,1.83vw,1.8rem); margin-bottom: .5rem }
+.directions-notes p + h3 { margin-top: 1.5rem }
+.directions-photos { display: inline-flex; align-items: center; min-height: 44px; margin-top: .55rem }
+@media (min-width: 760px) {
+  .directions-hero { align-items: center; min-height: clamp(440px, min(64svh,42vw), 690px) }
+  .directions-hero::after {
+    background: linear-gradient(90deg, #041d17d9, #04231991 37%, transparent 76%);
+  }
+  .directions-heading { padding-block: calc(var(--header) + 44px) calc(var(--wave-h) + 28px) }
+  .directions-heading h1 { font-size: clamp(4.5rem,7.8vw,8.4rem) }
+}
+@media (min-width: 760px) and (max-width: 1050px) {
+  .directions.contact-location {
+    grid-template-columns: minmax(0,1fr) minmax(0,1.22fr);
+    grid-template-areas: "address address" "schedule map";
+    gap: 1.75rem 2rem;
+  }
+  .directions .contact-address p { max-width: 75ch }
+  .directions .location-map { align-self: start }
+}
+@media (hover: hover) and (pointer: fine) {
+  .directions-address:hover { color: var(--gold) }
+}
+
+/* Contatti e mappa comune alle due pagine */
+main.contacts > .contact-overview:first-child {
+  padding-block: calc(var(--header) + clamp(30px,3.8vw,60px)) clamp(30px,3.2vw,52px);
+}
+.contact-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .85rem 2rem }
+.contact-heading p { font-size: clamp(1rem,1.35vw,1.22rem); text-wrap: pretty }
+.contact-text-link { color: #983b22; font-weight: 720; transition: color .22s }
+.contact-heading a { white-space: nowrap }
+.contact-methods {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .45rem;
+  margin-top: clamp(20px,2.4vw,36px);
+  font-size: clamp(1rem,2.9vw,1.22rem);
+  font-style: normal;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+.contact-methods a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  max-width: 100%;
+  gap: clamp(10px,1vw,18px);
+  overflow-wrap: anywhere;
+  transition: color .22s;
+}
+.contact-methods svg { flex: none; width: 1.35em; height: 1.35em; color: var(--leaf); transition: transform .32s var(--ease),color .22s }
+.contact-methods a:last-child svg { height: 1.54em }
+.contact-location {
+  display: grid;
+  grid-template-areas: "address" "map" "schedule";
+  grid-template-columns: minmax(0,1fr);
+  gap: 1.5rem;
+  padding-block: clamp(36px,4.5vw,76px);
+}
+.contact-address { grid-area: address; align-self: end }
+.contact-address .eyebrow { color: #a53414; letter-spacing: .11em; margin-bottom: .75rem }
+.contact-address h2 { font-size: clamp(1.75rem,7.8vw,2.5rem) }
+.contact-address a { display: inline-flex; align-items: center; min-height: 44px }
+.contact-schedule { grid-area: schedule; align-self: start }
+.contact-hours dt { font: 580 clamp(1.4rem,1.95vw,1.8rem)/1.15 var(--display) }
+.contact-hours dd { margin-top: .5rem; font-size: clamp(1rem,1.2vw,1.1rem) }
+.contact-hours span { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 650 }
+.contact-hours dd + dt { margin-top: 1.5rem }
+.contact-schedule p { margin-top: .9rem; max-width: 44ch; color: #446358; font-size: .94rem }
+.location-map {
+  grid-area: map;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) max-content;
+  align-self: center;
+}
+.map-link { grid-area: 1 / 1 / 2 / -1; display: block; min-width: 0 }
+.map-surface {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--mint);
+  aspect-ratio: 12 / 7;
+  min-height: clamp(255px,38vw,340px);
+  width: 100%;
+}
+.map-surface img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.map-marker {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font: 680 clamp(1.1rem,1.65vw,1.55rem)/1.12 var(--display);
+  white-space: nowrap;
+  text-shadow: 0 0 3px var(--paper), 0 0 6px var(--paper), 0 0 12px var(--paper);
+}
+.map-marker svg { width: clamp(30px,3vw,42px); filter: drop-shadow(0 3px 4px #16332438) }
+.map-link .contact-text-link,.map-credit { display: flex; align-items: center; min-height: 44px }
+.map-link .contact-text-link { width: fit-content; font-size: clamp(.86rem,1.15vw,1rem) }
+.map-credit { grid-area: 1 / 2; align-self: end; color: #446358; font-size: .75rem }
+@media (min-width: 760px) {
+  .contact-methods {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    font-size: clamp(1rem,1.8vw,1.55rem);
+  }
+  .contact-location {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.52fr);
+    grid-template-areas: "address map" "schedule map";
+    gap: 1.25rem clamp(32px,5vw,86px);
+  }
+  .contact-address h2 { font-size: clamp(1.75rem,3.28vw,3rem) }
+}
+@media (hover: hover) and (pointer: fine) {
+  .contact-methods a:hover,.contact-methods a:hover svg { color: #983b22 }
+  .contact-text-link:hover,.map-link:hover .contact-text-link,.map-credit:hover { color: var(--leaf) }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .contact-methods a:hover svg { transform: translateY(-2px) scale(1.08) }
 }
 
 /* Galleria */
+.album { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(10px,1.8vw,28px) }
+.album .photo { aspect-ratio: 1.23; height: auto }
 .filters { display: flex; flex-wrap: wrap; gap: .4rem; margin: 2rem 0 }
 .filters button {
   padding: 0 .92rem;
@@ -648,13 +929,30 @@ body:has(dialog[open]) { overflow: hidden }
 .enlarged img { display: block; width: 100%; height: min(71dvh,780px); object-fit: contain }
 .picture-info { display: flex; justify-content: space-between; align-items: center; gap: .8rem; min-height: 64px; padding: .75rem; font-size: .92rem; text-align: center }
 .picture-info button { flex-shrink: 0 }
+@media (max-width: 759px) {
+  .gallery { --pad: clamp(14px,4vw,24px); --space: 32px }
+  .filters { gap: .3rem; margin: 1.25rem 0 1rem }
+  .filters button {
+    flex: 1 0 auto;
+    padding-inline: clamp(5px,1.5vw,12px);
+    font-size: clamp(.8125rem,3.55vw,.94rem);
+  }
+  .album { gap: clamp(5px,1.5vw,10px) }
+  .album .photo { aspect-ratio: 4 / 3 }
+  .shot:not(:focus-visible) span,.shot .expand { display: none }
+  .shot:focus-visible span { font-size: .75rem; padding: .35rem; justify-content: center }
+}
 @media (max-width: 520px) {
+  .filters:has([data-filter="all"][aria-pressed="false"]) + .album {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
   .picture-info { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem }
   .picture-info .btn { padding-inline: .5rem }
   .picture-info p { grid-area: 1 / 1 / 2 / -1 }
-  .album { grid-template-columns: minmax(0,1fr); gap: 18px }
-  .filters button { padding: 0 .67rem }
   .enlarged img { height: min(65dvh,115vw) }
+}
+@media (max-width: 359px) {
+  .filters button { min-width: 25% }
 }
 
 /* Richiesta locale */
@@ -701,12 +999,12 @@ body:has(dialog[open]) { overflow: hidden }
   .btn:hover { border-radius: var(--corner-alt); transform: translateY(-2px) }
   .btn:hover::before { transform: translate(20%,0) }
   .top-book:hover .calendar { animation: calendar-swing .52s var(--ease) }
-  .hero-dots button[aria-current="false"]:hover::before { transform: scale(1.22); opacity: 1 }
+  .carousel-dots button[aria-current="false"]:hover::before { transform: scale(1.22); opacity: 1 }
   .event summary:hover,#menu a:hover,#menu summary:hover { color: #a53414 }
   .over-photo:not(.is-solid) #menu > a:hover,
   .over-photo:not(.is-solid) #menu summary:hover { color: var(--gold) }
   footer a:hover,.dismiss:hover { color: var(--gold) }
-  :is(.event,.service-list,.contact-list,aside) a.more:hover,
+  :is(.event,.service-list,aside) a.more:hover,
   .filters button:not([aria-pressed=true]):hover {
     background: var(--gold);
     color: var(--ink);

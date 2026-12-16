@@ -79,10 +79,10 @@ function bindPhotos(container, change) {
   }, {passive: true});
 }
 
-function setupHero(hero) {
-  const scenes = [...hero.querySelectorAll('.scene')];
+function setupCarousel(carousel) {
+  const scenes = [...carousel.querySelectorAll('.scene')];
   if (scenes.length < 2) return;
-  const controls = hero.querySelector('.hero-dots');
+  const controls = carousel.querySelector('.carousel-dots');
   const status = controls.querySelector('.sr');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const interval = 8000;
@@ -91,7 +91,7 @@ function setupHero(hero) {
   let timer;
   let warmup;
   let request = 0;
-  let visible = true;
+  let visible = !('IntersectionObserver' in window);
   let pointing = false;
   let touching = false;
   const dots = scenes.map((scene, i) => {
@@ -113,7 +113,7 @@ function setupHero(hero) {
     clearTimeout(warmup);
     const hold = reduce.matches || !visible || document.hidden || touching || pointing ||
       menuOpen() || scenes[index].contains(document.activeElement) || controls.querySelector(':focus-visible');
-    hero.classList.toggle('hold', hold);
+    carousel.classList.toggle('hold', hold);
     if (hold) return;
     // Durante il primo caricamento la banda resta disponibile per la scena visibile.
     if (!navigator.connection?.saveData) {
@@ -134,14 +134,14 @@ function setupHero(hero) {
     photo.fetchPriority = 'high';
     try { await photo.decode(); } catch { /* La risorsa può cambiare durante la rotazione del telefono. */ }
     if (token !== request) return;
-    if (!photo.naturalWidth || (!manual && hero.classList.contains('hold'))) {
+    if (!photo.naturalWidth || (!manual && carousel.classList.contains('hold'))) {
       schedule();
       return;
     }
     const old = scenes[index];
     const focusedLink = [...old.querySelectorAll('a')].indexOf(document.activeElement);
     index = target;
-    hero.classList.add('moved');
+    carousel.classList.add('moved');
     scenes.forEach((scene, i) => {
       scene.classList.toggle('leaving', scene === old);
       scene.classList.toggle('active', i === index);
@@ -161,17 +161,17 @@ function setupHero(hero) {
     schedule();
   }
 
-  bindPhotos(hero, move);
+  bindPhotos(carousel, move);
   reduce.addEventListener('change', schedule);
   document.addEventListener('visibilitychange', schedule);
   header.addEventListener('menuchange', schedule);
-  hero.addEventListener('focusin', schedule);
-  hero.addEventListener('focusout', () => queueMicrotask(schedule));
-  hero.addEventListener('touchstart', () => { touching = true; schedule(); }, {passive: true});
+  carousel.addEventListener('focusin', schedule);
+  carousel.addEventListener('focusout', () => queueMicrotask(schedule));
+  carousel.addEventListener('touchstart', () => { touching = true; schedule(); }, {passive: true});
   for (const type of ['touchend', 'touchcancel']) {
-    hero.addEventListener(type, () => { touching = false; schedule(); }, {passive: true});
+    carousel.addEventListener(type, () => { touching = false; schedule(); }, {passive: true});
   }
-  hero.querySelectorAll('.actions').forEach(actions => {
+  carousel.querySelectorAll('.actions').forEach(actions => {
     actions.addEventListener('pointerenter', event => {
       if (event.pointerType === 'mouse') { pointing = true; schedule(); }
     });
@@ -182,7 +182,7 @@ function setupHero(hero) {
       visible = entry.intersectionRatio >= .25;
       schedule();
     }, {threshold: .25});
-    observer.observe(hero);
+    observer.observe(carousel);
   }
   schedule();
 }
@@ -219,8 +219,7 @@ function photoPreview(frame) {
   };
 }
 
-const hero = document.querySelector('.hero');
-if (hero) setupHero(hero);
+document.querySelectorAll('.carousel').forEach(setupCarousel);
 
 const packages = document.querySelector('.packages .feature-photo');
 if (packages) {
@@ -344,7 +343,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       observer.unobserve(entry.target);
     }
   }, {rootMargin:'0px 0px 40px'});
-  document.querySelectorAll('.venue-grid a, .feature-photo, .triptych').forEach(element => {
+  document.querySelectorAll('.venue-grid a, .feature-photo').forEach(element => {
     if (element.getBoundingClientRect().top <= innerHeight) return;
     element.classList.add('reveal', 'wait');
     element.addEventListener('focusin', () => element.classList.remove('wait'));
