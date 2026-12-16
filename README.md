@@ -6,7 +6,7 @@ Proposta visuale per il restyling del [sito attuale](https://chaletdelbenessere.
 
 Estrarre l’intera cartella e aprire [index.html](index.html). HTML, immagini, font, CSS e JavaScript sono locali. Non servono compilazione, server o installazioni. Le destinazioni esterne come Google Maps, i tour, WhatsApp e Facebook richiedono la rete. Telefono e posta aprono l’applicazione configurata sul dispositivo.
 
-La richiesta di disponibilità mostra un riepilogo sul dispositivo. Non trasmette dati, non memorizza le scelte e non conferma prenotazioni. Le pagine includono `noindex, nofollow` per la fase di proposta.
+Il modulo di disponibilità resta compilabile per la demo. Il pulsante «Prepara la richiesta» è disattivato anche a campi completi. Nessun dato viene inviato e nessuna data viene bloccata. Le pagine includono `noindex, nofollow` per la fase di proposta.
 
 ## Percorsi
 

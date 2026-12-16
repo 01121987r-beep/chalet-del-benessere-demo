@@ -356,6 +356,7 @@ if (form) {
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
+    if (form.querySelector('button[type="submit"]').disabled) return;
     checkDay();
     if (!form.reportValidity()) return;
     const date = day.valueAsDate.toLocaleDateString('it-IT', {dateStyle:'long', timeZone:'UTC'});

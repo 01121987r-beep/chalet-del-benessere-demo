@@ -55,12 +55,12 @@
  <div><p class="eyebrow">Prenota online</p><h1>Richiedi disponibilità</h1><p class="lead">Indica il giorno, il tipo di festa e il numero degli invitati. La disponibilità va confermata con lo staff.</p>
  <p>Preferisci parlarne a voce?</p><a class="btn dark compact" href="tel:+393932970465">Chiama il 393 297 0465</a></div>
  <form id="request" aria-label="Richiedi disponibilità" aria-describedby="request-note" autocomplete="off">
- <p class="note" id="request-note">Anteprima dimostrativa. Nessuna richiesta viene inviata e nessuna data viene bloccata.</p>
+ <p class="note" id="request-note">Modulo dimostrativo. L’invio delle richieste è disattivato e nessuna data viene bloccata.</p>
  <label>Tipo di evento<select required id="event"><option value="">Scegli l’occasione</option><option value="4">Feste bambini lun–ven</option><option value="5">Feste bambini sab–dom</option><option value="6">Battesimi</option><option value="7">Comunioni e cresime</option><option value="8">Speciale 18 anni</option><option value="9">Speciale 30 anni</option><option value="10">Speciale laurea</option><option value="11">Compleanni adulti</option><option value="12">Pranzi e cene</option><option value="13">Cena di classe</option><option value="other">Altro evento</option></select></label>
  <div class="pair"><label>Data dell’evento<input type="date" id="day" aria-describedby="day-hint" required></label><label>Invitati<input type="number" inputmode="numeric" id="people" min="1" placeholder="Es. 35" required></label></div>
  <p class="note day-hint" id="day-hint" role="status"></p>
  <label>Location preferita<select id="place"><option value="">Nessuna preferenza</option><option value="2">Lo Chalet</option><option value="1">Il Roof Garden</option></select></label>
- <button type="submit" class="btn dark">Prepara la richiesta</button>
+ <button type="submit" class="btn dark" disabled aria-describedby="request-note">Prepara la richiesta</button>
  <div class="output" hidden tabindex="-1" role="region" aria-labelledby="preview-title" aria-describedby="preview-data"><h2 id="preview-title">La tua anteprima</h2><p id="preview-data"></p><span>Per chiedere conferma, contatta direttamente lo staff.</span><a class="btn dark compact" href="contatti.html">Vai ai contatti</a></div>
  </form></section>
  <section class="wrap process"><div class="facts"><h2>Come si prenota</h2><dl><dt>Chiedi la data</dt><dd>Contatta lo staff per verificare la disponibilità e scegliere la sala.</dd><dt>Concorda la prenotazione</dt><dd>Una volta definita la proposta, lo staff ti comunica le modalità per versare l’acconto.</dd><dt>Completa la scheda evento</dt><dd>Conferma gli ospiti, il menù e i servizi insieme allo staff. Per le modifiche, ricontattalo almeno sette giorni prima della festa.</dd></dl></div></section>

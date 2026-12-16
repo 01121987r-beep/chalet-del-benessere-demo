@@ -1091,6 +1091,15 @@ body:has(dialog[open]) { overflow: hidden }
 .booking { align-items: start }
 .booking .lead { margin-bottom: 1.8rem }
 #request { background: var(--mint); padding: clamp(20px,3vw,48px); display: grid; gap: 1.15rem; grid-template-columns: minmax(0,1fr) }
+#request .btn:disabled {
+  background: #c3d6c9;
+  color: #385448;
+  cursor: not-allowed;
+  border-radius: var(--corner);
+  transform: none;
+  transition: none;
+}
+#request .btn:disabled::before { content: none }
 .note { font-size: .92rem }
 .day-hint:empty { display: none }
 .day-hint { color: #812b12; font-weight: 650; margin-top: -.5rem }
