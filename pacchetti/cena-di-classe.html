@@ -13,7 +13,7 @@
 </head>
 <body>
 <a href="#contenuto" class="skip">Vai al contenuto</a>
-<header class="header">
+<header class="header over-photo">
  <div class="head-inner">
  <a class="brand" href="../index.html"><picture><source media="(max-width: 469px)" srcset="../assets/images/mobile/logo-72.webp"><img src="../assets/images/logo.webp" srcset="../assets/images/mobile/logo.webp 100w, ../assets/images/logo.webp 185w" sizes="(max-width: 759px) 32px, 42px" alt="" width="43" height="65" fetchpriority="low"></picture><span>Chalet <span>del Benessere</span></span></a>
  <button class="toggle" type="button" aria-expanded="false" aria-label="Apri menu" aria-controls="menu"><svg class="icon menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg><svg class="icon close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
@@ -51,16 +51,41 @@
  </div>
 </header>
 <main tabindex="-1" id="contenuto">
-<section class="inner">
- <div class="wrap split">
- <div><p class="eyebrow">Pacchetti</p><h1>Cena di classe</h1>
- <p class="lead">Compagni, famiglie e insegnanti si ritrovano allo Chalet per la festa di fine anno. Il parco è riservato alla classe.</p><a class="btn sun" href="../prenota-on-line.html?scelta=13">Richiedi disponibilità</a></div>
- <picture><source media="(max-width: 1024px)" type="image/avif" srcset="../assets/images/mobile/parco.avif"><img class="photo parco " src="../assets/images/parco.webp" srcset="../assets/images/parco-960.webp 960w, ../assets/images/parco.webp 1500w" sizes="(min-width: 760px) 48vw, 100vw" width="1500" height="1125" alt="Il parco con la sala del Roof Garden in fondo al prato" fetchpriority="high"></picture>
- </div></section><section class="wrap section info-grid"><div class="facts"><h2>La tua festa</h2><dl><dt>Quote e partecipanti</dt><dd>30 € per adulto e 20 € per bambino. La formula richiede almeno 40 adulti e 20 bambini.</dd><dt>Programma</dt><dd>Dalle 20.30 alle 23.30, con cena e animazione per i bambini.</dd><dt>A tavola</dt><dd>Bruschette e antipasto rustico, pasta calda o fredda, poi porchetta di Ariccia oppure un tagliere di salumi e formaggi. Bevande incluse.</dd></dl></div><aside>
- <p>Le quote si riferiscono alle formule pubblicate. Chiedi conferma di prezzi, extra e disponibilità per la tua data.</p><h2 class="eyebrow">Può interessarti</h2><a class="more" href="../pacchetti/pranzi-cene.html">Pranzi e cene</a>
-  <a class="more" href="../intrattenimento/animazione-ragazzi.html">Animazione ragazzi</a>
-  <a class="more" href="../servizi/catering.html">Catering</a>
- <a class="more" href="../index.html#pacchetti">Tutti i pacchetti</a></aside></section><section class="invite"><div class="wrap"><div><h2>Hai già una data?<svg aria-hidden="true" class="rays" viewBox="0 0 83 79" fill="currentColor"><path d="M5 42C3 34 8 11 12 4c2-4 9-3 10 1 1 6-7 29-11 38q-5 5-6-1ZM28 48C32 37 51 18 59 14c6-3 10 3 6 9L34 52q-9 5-6-4ZM44 66c6-5 30-10 35-6 5 3 3 9-3 10l-31 3q-8-2-1-7Z"/></svg></h2><p>Dicci quando vorresti festeggiare e quanti sarete.</p></div><a class="btn dark" href="../prenota-on-line.html?scelta=13">Richiedi disponibilità</a></div></section>
+ <section class="page-hero offer-hero" aria-labelledby="titolo-offerta">
+  <picture>
+   <source media="(max-width: 1024px)" type="image/avif" srcset="../assets/images/mobile/parco.avif">
+   <img class="photo parco" src="../assets/images/parco.webp" srcset="../assets/images/parco-960.webp 960w, ../assets/images/parco.webp 1500w" sizes="100vw" width="1500" height="1125" alt="Il parco con la sala del Roof Garden in fondo al prato" fetchpriority="high">
+  </picture>
+  <div class="wrap page-heading">
+   <p class="eyebrow">Pacchetti</p>
+   <h1 id="titolo-offerta">Cena di classe</h1>
+   <a class="btn sun" href="../prenota-on-line.html?scelta=13">Richiedi disponibilità</a>
+  </div>
+ <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path fill="currentColor" d="M0 64C130 52 202 7 362 7C538 7 613 88 820 88C1014 88 1128 26 1284 26C1346 26 1400 33 1440 45V100H0Z"/>
+ </svg>
+ </section>
+
+ <section class="wrap section info-grid" aria-labelledby="dettagli">
+  <div class="facts">
+   <h2 id="dettagli">La tua festa</h2>
+   <p class="lead">Compagni, famiglie e insegnanti si ritrovano allo Chalet per la festa di fine anno. Il parco è riservato alla classe.</p>
+   <dl>
+    <dt>Quote e partecipanti</dt><dd>30 € per adulto e 20 € per bambino. La formula richiede almeno 40 adulti e 20 bambini.</dd>
+    <dt>Programma</dt><dd>Dalle 20.30 alle 23.30, con cena e animazione per i bambini.</dd>
+    <dt>A tavola</dt><dd>Bruschette e antipasto rustico, pasta calda o fredda, poi porchetta di Ariccia oppure un tagliere di salumi e formaggi. Bevande incluse.</dd>
+   </dl>
+  </div>
+  <aside>
+   <p>Le quote si riferiscono alle formule pubblicate. Chiedi conferma di prezzi, extra e disponibilità per la tua data.</p>
+   <h2 class="eyebrow">Può interessarti</h2>
+   <a class="more" href="../pacchetti/pranzi-cene.html">Pranzi e cene</a>
+   <a class="more" href="../intrattenimento/animazione-ragazzi.html">Animazione ragazzi</a>
+   <a class="more" href="../servizi/catering.html">Catering</a>
+   <a class="more" href="../index.html#pacchetti">Tutti i pacchetti</a>
+  </aside>
+ </section>
+ <section class="invite"><div class="wrap"><div><h2>Hai già una data?<svg aria-hidden="true" class="rays" viewBox="0 0 83 79" fill="currentColor"><path d="M5 42C3 34 8 11 12 4c2-4 9-3 10 1 1 6-7 29-11 38q-5 5-6-1ZM28 48C32 37 51 18 59 14c6-3 10 3 6 9L34 52q-9 5-6-4ZM44 66c6-5 30-10 35-6 5 3 3 9-3 10l-31 3q-8-2-1-7Z"/></svg></h2><p>Dicci quando vorresti festeggiare e quanti sarete.</p></div><a class="btn dark" href="../prenota-on-line.html?scelta=13">Richiedi disponibilità</a></div></section>
 </main>
 <footer>
  <div class="wrap feet">

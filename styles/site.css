@@ -346,7 +346,7 @@ body:has(dialog[open], #request input:focus, #request select:focus) .chat-link {
   --photo-h: clamp(280px, 48svh, 480px);
   --wave-h: clamp(34px, 5.6vw, 92px);
 }
-.hero::before,.directions-hero::before,.venue-hero::before {
+.hero::before,.page-hero::before,.venue-hero::before {
   content: "";
   position: absolute;
   z-index: 2;
@@ -538,7 +538,7 @@ body:has(dialog[open], #request input:focus, #request select:focus) .chat-link {
   to { transform: scale(1) }
 }
 .services .feature-photo { order: -1 }
-.event-list .eyebrow,.services .eyebrow,.venues .eyebrow,.inner .eyebrow,.gallery .eyebrow,.booking .eyebrow { color: #a53414 }
+.event-list .eyebrow,.services .eyebrow,.venues .eyebrow,.gallery .eyebrow,.booking .eyebrow { color: #a53414 }
 .event-list { --option-gap: .625rem; --panel-bottom: 1rem }
 .service-list { padding-top: 1rem }
 .event { border-bottom: 1px solid var(--line) }
@@ -631,13 +631,8 @@ footer { color: var(--paper); background: var(--ink); font-size: .96rem }
 }
 
 /* La prima sezione continua dietro la testata trasparente. */
-.inner { background: var(--mint); padding-block: clamp(38px, 5.3vw, 88px) }
-main > .inner:first-child { padding-top: calc(var(--header) + clamp(38px, 5.3vw, 88px)) }
 main > .section:first-child { padding-top: calc(var(--header) + var(--space)) }
-/* Una sola cella per la foto, indipendentemente dal numero di sorgenti. */
-.inner .split > picture { display: block; min-width: 0 }
-.inner .photo { aspect-ratio: 1.28; border-radius: 3px }
-.inner h1,.booking h1 { font-size: clamp(2.32rem,10vw,5.6rem); overflow-wrap: anywhere }
+.booking h1 { font-size: clamp(2.32rem,10vw,5.6rem); overflow-wrap: anywhere }
 
 /* La foto di ciascuna sala prosegue dietro al testo e alla testata. */
 .venue-hero {
@@ -760,8 +755,21 @@ main > .section:first-child { padding-top: calc(var(--header) + var(--space)) }
   }
   .venue-text { grid-area: copy; align-self: start }
 }
-.info-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 45px; align-items: start }
+.info-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 2rem;
+  align-items: start;
+  padding-top: clamp(30px,4vw,68px);
+}
 .facts h2,aside h2 { font-size: clamp(1.95rem,3.8vw,3.7rem); margin-bottom: .67em }
+.info-grid .facts h2 { margin-bottom: .42em }
+.info-grid .lead {
+  max-width: 57ch;
+  font-size: clamp(1.04rem,1.4vw,1.28rem);
+  margin: 0 0 clamp(1.45rem,2.1vw,2rem);
+  text-wrap: pretty;
+}
 .facts dt { padding-top: clamp(18px,2.1vw,36px); border-top: 1px solid var(--line) }
 .facts dt { font-size: clamp(1.2rem,1.6vw,1.6rem); font-weight: 690; line-height: 1.25; margin-bottom: .48em }
 .facts dd { padding-bottom: clamp(18px,2.1vw,36px); font-size: clamp(1rem,1.28vw,1.16rem); max-width: 58ch }
@@ -769,9 +777,8 @@ aside { padding: clamp(24px, 3vw, 44px); background: #ffe1d8 }
 aside p + h2.eyebrow { font-size: .75rem; margin: 2rem 0 .4rem }
 aside a.more { min-height: 48px }
 @media (min-width: 760px) {
-  .inner .photo { aspect-ratio: 1.25; min-height: 365px }
-  .inner h1,.booking h1 { font-size: clamp(2.55rem,5.28vw,5.38rem) }
-  .info-grid { grid-template-columns: 1.72fr 1fr; gap: 7vw }
+  .booking h1 { font-size: clamp(2.55rem,5.28vw,5.38rem) }
+  .info-grid { grid-template-columns: minmax(0,1.72fr) minmax(16rem,1fr); gap: clamp(32px,6vw,112px) }
 }
 @media (min-width: 1025px) {
   .info-grid > aside {
@@ -782,8 +789,8 @@ aside a.more { min-height: 48px }
   }
 }
 
-/* Dove siamo */
-.directions-hero {
+/* Copertina ondulata di Dove siamo, Pacchetti, Intrattenimento e Servizi */
+.page-hero {
   --wave-h: clamp(32px, 4.2vw, 78px);
   position: relative;
   isolation: isolate;
@@ -795,31 +802,46 @@ aside a.more { min-height: 48px }
   color: var(--paper);
   background-color: var(--ink);
 }
-.directions-hero .photo,.directions-hero::after {
+.page-hero > picture,.page-hero::after {
+  display: block;
   position: absolute;
   inset: 0;
-  height: 100%;
 }
-.directions-hero .photo { object-position: 64% 46% }
-.directions-hero::after {
+.page-hero .photo { height: 100%; object-position: 64% 46% }
+.page-hero::after {
   content: "";
   background: linear-gradient(0deg, #041e18ec, #05291f9c 38%, transparent 76%);
   pointer-events: none;
 }
-.directions-heading {
+.page-heading {
   position: relative;
   z-index: 3;
   padding-block: calc(var(--header) + 32px) calc(var(--wave-h) + 24px);
 }
-.directions-heading .eyebrow {
+.page-heading .eyebrow {
   margin-bottom: 1rem;
   font-size: clamp(.625rem, 2.7vw, .81rem);
   letter-spacing: .12em;
 }
-.directions-heading h1 {
+.page-heading h1 {
   font-size: clamp(2.85rem, 13.2vw, 5.2rem);
   line-height: .98;
   letter-spacing: -.035em;
+}
+.offer-hero .page-heading h1 {
+  max-width: 15ch;
+  font-size: clamp(2.15rem,11.4vw,4.35rem);
+  overflow-wrap: anywhere;
+}
+.offer-hero .btn { margin-top: clamp(1.35rem,2.15vw,2rem) }
+.offer-hero .photo { object-position: 50% 49% }
+.offer-hero .torta-festa,.offer-hero .aperitivo { object-position: 74% 48% }
+.offer-hero .disco { object-position: 61% 46% }
+.offer-hero .colori { object-position: 52% 38% }
+.offer-hero .ricevimento,.offer-hero .festa-rosa { object-position: 59% 57% }
+.offer-hero .vista { object-position: 42% 62% }
+.offer-hero::after {
+  background: linear-gradient(0deg,#041e18ee, #04251db8 44%, #04251d92 57%, transparent 85%);
 }
 .directions-address {
   margin-top: clamp(10px,1.3vw,20px);
@@ -841,12 +863,16 @@ aside a.more { min-height: 48px }
 .directions-notes p + h3 { margin-top: 1.5rem }
 .directions-photos { display: inline-flex; align-items: center; min-height: 44px; margin-top: .55rem }
 @media (min-width: 760px) {
-  .directions-hero { align-items: center; min-height: clamp(440px, min(64svh,42vw), 690px) }
-  .directions-hero::after {
+  .page-hero { align-items: center; min-height: clamp(440px, min(64svh,42vw), 690px) }
+  .page-hero::after {
     background: linear-gradient(90deg, #041d17d9, #04231991 37%, transparent 76%);
   }
-  .directions-heading { padding-block: calc(var(--header) + 44px) calc(var(--wave-h) + 28px) }
-  .directions-heading h1 { font-size: clamp(4.5rem,7.8vw,8.4rem) }
+  .page-heading { padding-block: calc(var(--header) + 44px) calc(var(--wave-h) + 28px) }
+  .page-heading h1 { font-size: clamp(4.5rem,7.8vw,8.4rem) }
+  .offer-hero::after {
+    background: linear-gradient(90deg,#041d17e0, #042319a6 38%, #04231985 57%, transparent 82%);
+  }
+  .offer-hero .page-heading h1 { max-width: min(15ch,54vw); font-size: clamp(3.5rem,6.45vw,7.2rem) }
 }
 @media (min-width: 760px) and (max-width: 1050px) {
   .directions.contact-location {
