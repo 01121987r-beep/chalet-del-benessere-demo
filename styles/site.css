@@ -664,7 +664,7 @@ main > .section:first-child { padding-top: calc(var(--header) + var(--space)) }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(174deg, transparent 40%, #0c302553 60%, #0c3025c7 60.2%, #0c3025 91%);
+  background: linear-gradient(180deg, transparent 33%, #0c302518 43%, #0c302566 55%, #0c3025bf 67%, #0c3025f0 79%, #0c3025 94%);
 }
 .venue-intro {
   position: relative;
@@ -684,7 +684,7 @@ main > .section:first-child { padding-top: calc(var(--header) + var(--space)) }
 @media (min-width: 740px) {
   .venue-hero > picture { inset: 0 0 0 auto; width: 73%; height: auto }
   .venue-hero picture::after {
-    background: linear-gradient(103deg, #0c3025 7%, #0c3025ec 20%, #0c3025c6 41%, #0c30255e calc(41% + 1px), transparent 62%);
+    background: linear-gradient(90deg, #0c3025, #0c3025f0 16%, #0c3025bf 33%, #0c302566 48%, #0c302518 64%, transparent 76%);
   }
   .venue-intro {
     padding-block: calc(var(--header) + clamp(38px,3.75vw,66px)) calc(var(--wave-h) + clamp(42px,4vw,70px));
@@ -695,11 +695,6 @@ main > .section:first-child { padding-top: calc(var(--header) + var(--space)) }
     min-height: clamp(48px,4.25vw,56px);
     padding-inline: clamp(.95rem,1.65vw,1.7rem);
     font-size: clamp(.9rem,1.25vw,1rem);
-  }
-}
-@media (min-width: 1025px) {
-  .venue-hero picture::after {
-    background: linear-gradient(90deg, #0c3025, #0c3025f0 16%, #0c3025bf 33%, #0c302566 48%, #0c302518 64%, transparent 76%);
   }
 }
 @media (min-width: 495px) and (max-width: 739px), (min-width: 1024px) {
